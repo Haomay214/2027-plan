@@ -763,15 +763,15 @@
   <!-- VIEW 3: 12-WEEK CS PROJECT FULL MODULE -->
   <section id="view-csproject" class="view">
     <div class="cs-hero">
-      <h2>12 周复试 / 修考项目任务清单</h2>
-      <p class="subtitle">目标院校：东京大学 · 东京科学大学 · 浙江大学 · 上海交通大学 ｜ 兼顾笔试 · 新手友好务实版</p>
+      <h2>12 周复试 / 修考项目任务清单（造纸化工交叉 + 量化部署版）</h2>
+      <p class="subtitle">目标院校：东京大学 · 东京科学大学 · 浙江大学 · 上海交通大学 ｜ 造纸纤维/瑕疵分割 · 蒸馏 · 量化部署 · 物理后处理</p>
       <div class="meta-row">
         <span class="meta-pill">总周期：12 周（T1–T13）</span>
-        <span class="meta-pill">每日投入：2–2.5 小时</span>
-        <span class="meta-pill">设备：Mac 写代码 + RTX 4060 跑训练</span>
+        <span class="meta-pill">每日投入：2–2.5 小时（兼顾笔试）</span>
+        <span class="meta-pill">设备：Mac 写代码 + RTX 4060 8GB 训练与量化推理</span>
       </div>
       <div class="cs-progress-header">
-        <span>总体进度（勾选会自动保存并随私有库同步）</span>
+        <span>总体进度（勾选会自动保存并随私有库同步，与桌面「复试项目」清单一一对称）</span>
         <strong id="csHeroProgressText">0 / 13 任务已完成 (0%)</strong>
       </div>
       <div class="bar-track" style="height:10px;margin:0;">
@@ -794,56 +794,56 @@
 
     <div id="csSubEval" style="display:none;">
       <div class="doc-card">
-        <h3>一、为什么不堆砌高难度技术？</h3>
-        <p>面对东大、东京科学大、浙大、上交这个梯队，新手最容易掉进的坑是为了显得“高端”把项目做得太复杂，结果卡在环境报错和调参里，12 周过去没跑完，还拖垮了笔试。</p>
-        <p>顶尖院校面试官在这个阶段并不指望本科生做出顶会创新，真正看重三件事：<strong>是不是自己亲手跑完的、实验是不是严格控制变量、用到的每一个参数和失败案例能不能讲透</strong>。</p>
+        <h3>一、为什么这套升级方案更有差异化竞争力？</h3>
+        <p>面对东大、东京科学大、浙大、上交这个梯队，如果用通用宠物数据集（Oxford-IIIT Pet），早大造纸化学的本科交叉背景完全没发挥出来；但如果盲目堆砌复杂魔改模型，又容易卡死在报错调参里拖垮笔试。</p>
+        <p>本方案保留稳妥零魔改的核心算法框架（基线对比 + 逐像素 Logit 蒸馏 + 20%/30% 小样本对比 + 失败归因），把场景精准落到<strong>造纸纤维显微图 / 纸张表面瑕疵（黑点、孔洞、褶皱）</strong>，并在 <strong>RTX 4060</strong> 上补齐 <strong>ONNX + FP32/FP16/INT8 量化推理对比与 OpenCV 物理指标后处理</strong>。</p>
         <div class="callout">
-          核心原则：宁可交一个小的、真的、每个细节都答得上的项目，也绝不碰一个大的、跑不通的项目。
+          核心原则：宁可交一个紧扣真实造纸场景、严格控制变量、每个量化指标与失败图都答得透的项目，也绝不碰一个脱离背景或跑不通的“炫技大项目”。
         </div>
       </div>
 
       <div class="doc-card">
-        <h3>二、12 周务实版的关键减负设计</h3>
+        <h3>二、针对造纸背景与 RTX 4060 的 3 处精准升级</h3>
         <div class="doc-table-wrap">
           <table class="doc-table">
             <thead>
               <tr>
                 <th style="width:18%;">模块</th>
-                <th style="width:28%;">放弃的高危/耗时项</th>
-                <th style="width:30%;">改用的稳妥方案</th>
-                <th style="width:24%;">为什么依然够格</th>
+                <th style="width:26%;">原版方案</th>
+                <th style="width:32%;">精准升级方案</th>
+                <th style="width:24%;">核心价值</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>前期打基础</strong></td>
-                <td>压缩成 1–2 周急行军</td>
-                <td>留足 <strong>3 周（W1–W3）</strong>：Python 手感 → 鱼书核心 → CIFAR-10</td>
-                <td>贴合“学过但不熟”的现状，先治好报错恐惧</td>
+                <td><strong>阶段一热身</strong></td>
+                <td>W1–W3（3 周慢节奏）</td>
+                <td><strong>压缩为 1–1.5 周（W1–W2 前半）</strong>：保留 T2/T3，T1 与 T4 压缩到 3–5 天“结果倒推”速过</td>
+                <td>省下 1.5–2 周前置给真实数据管道与量化部署</td>
               </tr>
               <tr>
-                <td><strong>项目数量</strong></td>
-                <td>硬塞 CIFAR-100 + 分割两个项目</td>
-                <td>彻底砍掉项目一，12 周只打透 <strong>1 个主项目</strong></td>
-                <td>保笔试时间，把精力集中在压轴作品</td>
+                <td><strong>主数据集（T5）</strong></td>
+                <td><code>OxfordIIITPet</code> 宠物分割</td>
+                <td><strong>造纸纤维显微图 / 纸张表面瑕疵（黑点、孔洞、褶皱）</strong>，类别精简为 2–3 类</td>
+                <td>发挥早大造纸化学交叉优势，让蒸馏与小样本落地真实工业场景</td>
               </tr>
               <tr>
-                <td><strong>主数据集</strong></td>
-                <td>手动解析 RGB 调色板的 CamVid</td>
-                <td>官方 <code>OxfordIIITPet</code>（一行自动下载，4060 跑 <code>256×256</code>）</td>
-                <td>零数据读取坑，迭代快，归因同样深入</td>
+                <td><strong>模型与蒸馏（T6–T9）</strong></td>
+                <td>S0/S1/S2 + 小样本</td>
+                <td><strong>保留核心框架不变</strong>：SMP 换 MobileNetV2 + 10 行 Logit KD + 20%/30% 小样本对比</td>
+                <td>代码极简稳妥，标注稀缺背景下的小样本折线图科研味拉满</td>
               </tr>
               <tr>
-                <td><strong>轻量化与蒸馏</strong></td>
-                <td>写 hook 抽中间层的特征蒸馏 CWD</td>
-                <td>SMP 一行换 MobileNetV2 + 10 行 Logit 蒸馏 + <strong>20%/30% 小样本对比</strong></td>
-                <td>代码量极少，但小样本折线图科研味极强</td>
+                <td><strong>部署与后处理（T10）</strong></td>
+                <td>仅 ONNX FP32 + CPU 测速</td>
+                <td><strong>ONNX + CPU vs RTX 4060 (GPU/TensorRT) FP32/FP16/INT8 对比 + OpenCV 物理指标后处理</strong></td>
+                <td>量化延迟/FPS/显存/mIoU 全维实测，并输出孔隙率、黑点数量与面积占比</td>
               </tr>
               <tr>
-                <td><strong>部署加速</strong></td>
-                <td>易踩雷的 ONNX INT8 静态量化校准</td>
-                <td>标准 <code>torch.onnx.export</code> + <code>onnxruntime</code> CPU 测速</td>
-                <td>20 行标准代码补齐部署闭环，不卡死</td>
+                <td><strong>失败归因（T11）</strong></td>
+                <td>宠物毛发/遮挡归因</td>
+                <td><strong>聚焦微小黑点杂质或重叠纤维在蒸馏/量化后的漏检与边界模糊</strong></td>
+                <td>串联算法机制与物理指标误差，面试深挖空间极大</td>
               </tr>
             </tbody>
           </table>
@@ -853,16 +853,16 @@
       <div class="doc-card">
         <h3>三、不同学校的面试展示侧重点</h3>
         <ul>
-          <li><strong>东京大学 / 东京科学大学</strong>：重点讲 <strong>20%/30% 小样本蒸馏对比</strong>（标注稀缺下的实验发现）和 <strong>3–5 张失败案例的深度归因</strong>。</li>
-          <li><strong>浙江大学 / 上海交通大学</strong>：重点讲 <strong>严格控制变量的四组对比表</strong>（mIoU、Dice、参数量、FLOPs、ONNX 推理速度）以及<strong>一键复现的规范代码仓库</strong>。</li>
+          <li><strong>东京大学 / 东京科学大学</strong>：重点讲 <strong>造纸化学交叉问题建模</strong>、<strong>20%/30% 标注稀缺下的小样本蒸馏发现</strong>，以及 <strong>3–5 张微小黑点/重叠纤维在蒸馏与量化后的深度失败归因</strong>。</li>
+          <li><strong>浙江大学 / 上海交通大学</strong>：重点讲 <strong>严格控制变量的 S0–S3 与 FP32/FP16/INT8 量化总对比表</strong>（mIoU、延迟 ms、FPS、显存、参数量/FLOPs）、<strong>OpenCV 物理指标自动输出</strong>以及<strong>一键复现的规范代码仓库</strong>。</li>
         </ul>
       </div>
 
       <div class="doc-card">
         <h3>四、笔试压力大时的降级保底规则</h3>
         <ul>
-          <li><strong>情况 A（时间不够）</strong>：跳过 <code>T9</code>（小样本对比），<code>T12</code> 的前置直接变为 <code>T10</code>、<code>T11</code>，省下整整 1 周给笔试。</li>
-          <li><strong>情况 B（极限保底）</strong>：跳过 <code>T8</code>、<code>T9</code>、<code>T10</code>，只完成 <code>T1–T7</code> + <code>T11</code>（用 S0/S1 做失败归因）+ <code>T12</code>、<code>T13</code>，确保交出一个干净、真实、讲得清的完整项目。</li>
+          <li><strong>情况 A（时间较紧）</strong>：跳过 <code>T9</code>（小样本对比），或在 <code>T10</code> 中优先完成 ONNX FP32 + RTX 4060 FP16 测速与 OpenCV 物理指标后处理、跳过 INT8 静态量化校准，可省下 1–1.5 周给笔试。</li>
+          <li><strong>情况 B（极限保底）</strong>：跳过 <code>T8</code>、<code>T9</code> 及 INT8 量化，只完成 <code>T1–T7</code> + <code>T10</code>（基础 ONNX 导出 + OpenCV 物理指标后处理）+ <code>T11</code>（用 S0/S1 做造纸瑕疵失败归因）+ <code>T12</code>、<code>T13</code>，确保交出一个紧扣造纸交叉背景、干净真实、讲得清的完整项目。</li>
         </ul>
       </div>
     </div>
@@ -951,7 +951,7 @@
     </p>
     <div class="modal-field">
       <label>私有仓库名 (格式：你的用户名/仓库名)</label>
-      <input type="text" id="syncRepo" placeholder="例如：Haomay214/my-2027-data" />
+      <input type="text" id="syncRepo" placeholder="例如：yourname/my-2027-data" />
     </div>
     <div class="modal-field">
       <label>GitHub Token (仅保存在当前设备本地)</label>
@@ -1071,7 +1071,8 @@
 const STORAGE_KEY = 'plan_2027_pro_v3';
 const SYNC_CFG_KEY = 'plan_2027_repo_sync_cfg';
 const SYNC_FILE_PATH = '2027_plan_data.json';
-const CURRENT_SCHEMA_VERSION = 4;
+const CURRENT_SCHEMA_VERSION = 5;
+const CURRENT_CS_PROJECT_VERSION = 2;
 
 const TAG_KEYS = ['study', 'algo', 'csproj', 'chem', 'fit', 'fun'];
 const ALL_CAT_KEYS = ['study', 'algo', 'csproj', 'chem', 'fit', 'fun', 'none'];
@@ -1128,137 +1129,138 @@ function createDefaultCsProject() {
     return arr.map(text => ({ id: uid(), text, done: false }));
   }
   return {
+    version: CURRENT_CS_PROJECT_VERSION,
     stages: [
       {
         id: 'st1',
-        title: '阶段一：基础热身（第 1–3 周）',
+        title: '阶段一：快速热身（第 1–1.5 周｜W1–W2 前半）',
         tasks: [
           {
-            id: 'T1', week: 'W1', name: 'Python 手感恢复（词频脚本）', prereqs: [], note: '',
+            id: 'T1', week: 'W1 前半 · 1–2天', name: 'Python 手感快速恢复（结果倒推版）', prereqs: [], note: '结果倒推：1–2 天速过，不纠结细枝末节',
             steps: mkSteps([
-              '复习列表、字典、函数、类与文件读写基础语法',
-              '不复制代码，独立手写 1 个“读取本地文本统计词频 Top-10”的 Python 脚本'
+              '围绕项目必备语法（列表/字典、类、路径与文件读写、NumPy 切片），直接以“读取图像目录与标注清单并统计信息”为目标结果倒推补齐语法',
+              '不复制整段代码，独立手写 1 个最小脚本，跑通本地目录遍历与统计输出'
             ]),
-            criteria: '脚本可正常运行并输出正确词频。'
+            criteria: '1–2 天内独立跑通脚本，遇到基础语法或路径报错能自行查修。'
           },
           {
-            id: 'T2', week: 'W1', name: '双机环境与 Git 同步配置', prereqs: [], note: '可与 T1 并行',
+            id: 'T2', week: 'W1 · 并行', name: '双机环境与 Git 同步配置', prereqs: [], note: '可与 T1 并行',
             steps: mkSteps([
-              '在 MacBook Air 与 Windows（RTX 4060）上配好同一个 Git 仓库',
-              '在 Windows 上配好 Python 3.11 + PyTorch（CUDA 版），运行 torch.cuda.is_available() 确认为 True'
+              '在 MacBook Air 与 Windows（RTX 4060 8GB）上配好同一个 Git 仓库',
+              '在 Windows 上配好 Python 3.11 + PyTorch（CUDA 版）+ OpenCV + ONNX Runtime，运行 torch.cuda.is_available() 确认为 True'
             ]),
-            criteria: 'Mac 写完代码 git push 后，Windows 能顺利 git pull 并调用 GPU 运行。'
+            criteria: 'Mac 写完代码 git push 后，Windows 能顺利 git pull 并调用 RTX 4060 运行。'
           },
           {
-            id: 'T3', week: 'W2', name: '神经网络与语义分割核心概念', prereqs: ['T1'], note: '',
+            id: 'T3', week: 'W1 后半', name: '神经网络与语义分割核心概念', prereqs: ['T1'], note: '',
             steps: mkSteps([
               '复盘《鱼书》中的前向传播、损失函数、反向传播、卷积与池化（重点看懂张量 Shape 变化，不用手敲全套 NumPy）',
-              '看完李沐「语义分割 / 转置卷积」一节，弄清分类与像素级分割的区别'
+              '看完李沐「语义分割 / 转置卷积」一节，弄清分类与像素级分割的区别，并理解微小瑕疵分割中为何需要 CE + Dice Loss'
             ]),
-            criteria: '能用自己的话讲清“卷积、池化、转置卷积”各自的作用与输入输出形状变化。'
+            criteria: '能用自己的话讲清“卷积、池化、转置卷积”各自的作用与输入输出形状变化，以及 Dice Loss 缓解类别不平衡的原理。'
           },
           {
-            id: 'T4', week: 'W3', name: 'PyTorch 独立跑通 CIFAR-10', prereqs: ['T1', 'T2', 'T3'], note: '',
+            id: 'T4', week: 'W2 前半 · 2–3天', name: 'PyTorch 速通 CIFAR-10（结果倒推版）', prereqs: ['T1', 'T2', 'T3'], note: '压缩至 2–3 天，跑通闭环即止，不追求刷高分',
             steps: mkSteps([
-              '参考小土堆 PyTorch 教程，自己敲完 Dataset → DataLoader → Model → Train Loop → Eval',
-              '在 RTX 4060 上跑通训练，记录每个 epoch 的 Train/Val Loss 与准确率'
+              '以“跑通端到端训练闭环”为目标，快速敲完 Dataset → DataLoader → Model → Train Loop → Eval 最小可运行模板',
+              '在 RTX 4060 上跑 5–10 epoch 验证梯度下降与 Loss/Acc 正常上升，固化训练模板供阶段二直接复用'
             ]),
-            criteria: '测试集准确率正常上升，保存 1 张 Loss/Acc 曲线图，能看懂常见报错（shape 不匹配、device 不一致）。'
+            criteria: '2–3 天内跑通训练并保存 1 张 Loss/Acc 曲线图，能定位常见报错（shape 不匹配、device 不一致）。'
           }
         ]
       },
       {
         id: 'st2',
-        title: '阶段二：主项目基线（第 4–6 周）',
+        title: '阶段二：造纸数据管道与分割基线（第 1.5–5 周｜W2 后半–W5）',
         tasks: [
           {
-            id: 'T5', week: 'W4', name: 'Oxford-IIIT Pet 数据管道搭建', prereqs: ['T4'], note: '',
+            id: 'T5', week: 'W2 后半–W3', name: '造纸纤维显微图 / 纸张表面瑕疵数据管道搭建', prereqs: ['T4'], note: '吸收阶段一省下的时间，将真实造纸场景数据地基打牢',
             steps: mkSteps([
-              '使用 torchvision.datasets.OxfordIIITPet 自动下载并加载数据',
-              '统一图像尺寸为 256×256，固定训练/验证/测试集划分与随机种子',
-              '明确三值标签（1=前景、2=背景、3=边界）的映射规则并写入代码注释'
+              '整理造纸纤维显微图 / 纸张表面瑕疵（黑点、孔洞、褶皱）图像与对应像素级 Mask，将类别精简统一为 2–3 类（0=背景、1=正常纤维/纸面、2=黑点杂质/孔洞瑕疵）',
+              '编写自定义 PyTorch Dataset，统一尺寸为 256×256（或 512×512 切片以兼顾微小黑点与 RTX 4060 8GB 显存），固定训练/验证/测试集划分与随机种子',
+              '统计各类别像素占比并写入代码注释（明确微小瑕疵类别不平衡程度），加入基础数据增强（随机翻转、旋转、亮度/对比度微调）'
             ]),
-            criteria: '输出 5 张“原图 + 标签 Mask 叠加可视化图”，肉眼确认无错位、无标反。'
+            criteria: '输出 5 张“原图 + 造纸瑕疵/纤维 Mask 叠加可视化图”及类别像素占比统计表，肉眼确认无错位、无标反。'
           },
           {
-            id: 'T6', week: 'W5', name: '教师基线模型 S0（ResNet34-UNet）', prereqs: ['T5'], note: '',
+            id: 'T6', week: 'W4', name: '教师基线模型 S0（ResNet34-UNet）', prereqs: ['T5'], note: '',
             steps: mkSteps([
-              "安装 segmentation_models_pytorch（SMP），一行代码创建 Unet(encoder_name='resnet34')",
-              '使用 CE + Dice Loss + Adam (lr=1e-3) 跑 40–50 epoch（加早停），保存最佳权重'
+              "安装 segmentation_models_pytorch（SMP），创建 Unet(encoder_name='resnet34', classes=类别数)",
+              '使用 CE + Dice Loss（必要时为小目标瑕疵类加权）+ Adam (lr=1e-3) 在 RTX 4060 上跑 40–50 epoch（加早停），保存最佳权重'
             ]),
-            criteria: '记录 S0 的 4 项基线指标：mIoU、Dice、参数量、单张推理时间（ms）。'
+            criteria: '记录 S0 在造纸数据集上的基线指标：整体 mIoU、杂质/孔洞单类 IoU、Dice、参数量、FLOPs、单张推理时间（ms）。'
           },
           {
-            id: 'T7', week: 'W6', name: '轻量化学生模型 S1（MobileNetV2-UNet）', prereqs: ['T6'], note: '',
+            id: 'T7', week: 'W5', name: '轻量化学生模型 S1（MobileNetV2-UNet）', prereqs: ['T6'], note: '',
             steps: mkSteps([
               '仅修改 SMP 中的一行编码器配置为 mobilenet_v2',
-              '在完全相同的数据划分、损失函数与训练预算下训练 S1'
+              '在完全相同的造纸数据划分、损失函数与训练预算下训练 S1'
             ]),
-            criteria: '产出一张 S0 vs S1 对照表，量化轻量化省了多少参数/时间、掉了多少 mIoU。'
+            criteria: '产出一张 S0 vs S1 对照表，量化轻量化省了多少参数量/显存/推理时间、整体 mIoU 与瑕疵单类 IoU 分别掉了多少。'
           }
         ]
       },
       {
         id: 'st3',
-        title: '阶段三：蒸馏、小样本、部署与归因（第 7–10 周）',
+        title: '阶段三：蒸馏、小样本、量化部署与物理后处理归因（第 6–10 周｜W6–W10）',
         tasks: [
           {
-            id: 'T8', week: 'W7', name: '逐像素 Logit 知识蒸馏 S2', prereqs: ['T6', 'T7'], note: '',
+            id: 'T8', week: 'W6', name: '逐像素 Logit 知识蒸馏 S2', prereqs: ['T6', 'T7'], note: '',
             steps: mkSteps([
               '加载并冻结 T6 训练好的教师模型 S0',
-              '在 S1 训练损失中加入逐像素 KL 散度（T=4, alpha=0.7，核心代码约 10 行）',
+              '在 S1 训练损失中加入逐像素 KL 散度（T=4, alpha=0.7，核心代码约 10 行），将教师对纤维边缘和微小瑕疵的软概率分布迁移给轻量学生',
               '训练得到 S2（若有余力，多跑 2 个随机种子记录均值与标准差）'
             ]),
-            criteria: '更新三组对比表（S0 / S1 / S2），明确蒸馏补回了多少精度。'
+            criteria: '更新造纸数据集三组对比表（S0 / S1 / S2），明确蒸馏补回了多少整体 mIoU 与瑕疵类 IoU。'
           },
           {
-            id: 'T9', week: 'W8', name: '20% / 30% 小样本蒸馏对比', prereqs: ['T8'], note: '',
+            id: 'T9', week: 'W7', name: '20% / 30% 小样本蒸馏对比（造纸标注稀缺场景）', prereqs: ['T8'], note: '',
             steps: mkSteps([
-              '从原训练集中固定随机种子切片抽取 20% 和 30% 数据',
+              '模拟造纸显微/表面瑕疵图像人工标注昂贵的实际痛点，从原训练集中固定随机种子切片抽取 20% 和 30% 数据',
               '分别用这两份小数据重跑一遍 S1（无蒸馏）与 S2（有蒸馏）'
             ]),
-            criteria: '画出一张“训练数据比例（20% / 30% / 100%）vs mIoU”折线图。'
+            criteria: '画出一张“训练数据比例（20% / 30% / 100%）vs mIoU”折线图（可附瑕疵单类 IoU 对比）。'
           },
           {
-            id: 'T10', week: 'W9', name: 'ONNX 导出与 CPU 推理测速 S3', prereqs: ['T8'], note: '若保底跳过蒸馏则只需完成 T7',
+            id: 'T10', week: 'W8–W9', name: 'ONNX 导出 + CPU vs RTX 4060 (GPU/TensorRT) 量化推理对比 + 物理指标后处理（S3）', prereqs: ['T8'], note: '给足 2 周时间；若保底跳过蒸馏则只需完成 T7',
             steps: mkSteps([
-              '用 torch.onnx.export 将 S2（或 S1）导出为 .onnx 文件',
-              '校验 PyTorch 与 ONNX 输出误差在可接受范围内（如 < 1e-4）',
-              '在 CPU 上分别实测 PyTorch 与 onnxruntime 的单张平均推理耗时（ms）'
+              '用 torch.onnx.export 将 S2（或 S1）导出为 .onnx 文件，校验 PyTorch 与 ONNX 输出误差在可接受范围内（如 < 1e-4）',
+              '在 CPU（ONNX Runtime）与 RTX 4060 GPU（ONNX Runtime CUDA / TensorRT）上完成 FP32 / FP16 / INT8 量化推理部署，对比量化前后的推理延迟（ms）、FPS、显存占用（MB）与 mIoU',
+              '接入 OpenCV / Python 后处理脚本（连通域分析、形态学去噪），从预测 Mask 自动输出造纸物理指标：孔隙率百分比、黑点/杂质数量、瑕疵面积占比'
             ]),
-            criteria: '补齐完整的四组总对比表（mIoU / Dice / 参数量 / FLOPs / 推理时间）。'
+            criteria: '补齐完整的硬件 × 精度（CPU/4060 × FP32/FP16/INT8）总对比表，并产出带自动物理指标标注的可视化样图。'
           },
           {
-            id: 'T11', week: 'W10', name: '3–5 张典型失败案例归因分析', prereqs: ['T6', 'T7', 'T8'], note: '',
+            id: 'T11', week: 'W10', name: '3–5 张典型失败案例归因分析（微小瑕疵漏检与边界模糊）', prereqs: ['T6', 'T7', 'T8', 'T10'], note: '若跳过 INT8 量化，可仅对比 S0/S1/S2 与 FP32/FP16',
             steps: mkSteps([
-              '按单图 IoU 从低到高排序，挑出测试集中表现最差的 3–5 张图',
-              '拼出 原图 | 真值 | S0 | S1 | S2 对比图（另附 2 张表现好的图作对照）',
-              '逐张写清失败原因（如毛发与背景同色、局部遮挡、边缘模糊等）'
+              '按单图 IoU（重点关注微小黑点/孔洞类 IoU）从低到高排序，挑出测试集中表现最差的 3–5 张造纸图像',
+              '拼出 原图 | 真值 | S0 | S1 | S2 | 量化模型(FP16/INT8) 对比图（另附 2 张表现好的图作对照）',
+              '逐张深度归因：微小黑点杂质或重叠纤维在蒸馏/量化后为什么容易漏检或边界模糊（如缩放丢失小目标像素、浅层特征不足、INT8 动态范围截断、纤维交叠/反光等），并评估其对孔隙率与黑点计数等物理指标的误差影响'
             ]),
-            criteria: '形成完整的图文误差分析章节。'
+            criteria: '形成完整的图文误差归因章节，并提出有依据的改进方向。'
           }
         ]
       },
       {
         id: 'st4',
-        title: '阶段四：整理交付与面试准备（第 11–12 周）',
+        title: '阶段四：整理交付与面试准备（第 11–12 周｜W11–W12）',
         tasks: [
           {
             id: 'T12', week: 'W11', name: '代码仓库整理 + 技术报告 + 一页说明', prereqs: ['T9', 'T10', 'T11'], note: '',
             steps: mkSteps([
-              '整理 GitHub 仓库与 README（写清环境、数据、随机种子、运行命令与参考库来源）',
-              '撰写 3 页项目技术报告（动机、实验设计、对比表、小样本图、失败归因、部署实测）',
+              '整理 GitHub 仓库与 README（写清环境、造纸数据与 2–3 类标签规范、随机种子、训练/量化/后处理一键运行命令与参考库来源）',
+              '撰写 3 页项目技术报告（造纸化工痛点动机、实验设计、S0–S3 与 FP32/FP16/INT8 对比表、小样本折线图、物理指标输出、失败归因）',
               '浓缩出 1 页项目说明（One-Pager）；国内复试顺手整理 6–8 页精简 PPT'
             ]),
-            criteria: '所有图表数字与代码日志 100% 一致，仓库结构清晰。'
+            criteria: '所有图表数字、推理测速与物理指标输出和代码日志 100% 一致，仓库结构清晰。'
           },
           {
             id: 'T13', week: 'W12', name: '10 道核心面试追问演练', prereqs: ['T12'], note: '',
             steps: mkSteps([
-              '围绕自己真做过的内容整理 10 个必考问答（损失函数、MobileNetV2 轻量原理、温度 T、小样本结论、失败边界、ONNX 加速等）',
-              '让 AI 扮演教授进行 2 轮模拟追问并修正薄弱回答'
+              '围绕自己真做过的内容整理 10 个必考问答（造纸化学交叉动机、小目标类别不平衡与 CE+Dice Loss、MobileNetV2 轻量原理、蒸馏温度 T、小样本结论、FP32/FP16/INT8 速度-显存-精度权衡、OpenCV 物理指标换算、失败边界等）',
+              '让 AI 扮演教授（分别模拟日本修考与国内复试风格）进行 2 轮模拟追问并修正薄弱回答'
             ]),
-            criteria: '10 个问题均能脱稿讲清，且对未做的部分能诚实说明边界与后续改进思路。'
+            criteria: '10 个问题均能脱稿讲清，能将造纸化工领域理解与视觉工程指标自然衔接，且对边界与后续改进诚实说明。'
           }
         ]
       }
@@ -1273,60 +1275,60 @@ function buildDefault2027Weeks() {
   let wNum = 1;
 
   const presets = {
-    1: { theme: '项目热身启动', activeTags: ['csproj', 'study', 'fit'], tasks: [
-      { text: '计算机项目 T1+T2：Python 词频脚本 & 双机 GPU 环境', cat: 'csproj' },
+    1: { theme: '速通热身启动', activeTags: ['csproj', 'study', 'fit'], tasks: [
+      { text: '计算机项目 T1+T2+T3：1–2 天结果倒推 Python、双机 RTX 4060 环境与分割核心概念', cat: 'csproj' },
       { text: '高数第1章启动 + 英语单词开始背诵', cat: 'study' },
       { text: '本周力量训练 3 次', cat: 'fit' }
     ]},
-    2: { theme: '神经网络概念 + 晴问起步', activeTags: ['csproj', 'algo', 'study'], tasks: [
-      { text: '计算机项目 T3：复盘鱼书与语义分割概念', cat: 'csproj' },
+    2: { theme: 'CIFAR-10 速通 + 造纸数据启动', activeTags: ['csproj', 'algo', 'study'], tasks: [
+      { text: '计算机项目 T4+T5(上)：2–3 天速通 CIFAR-10 模板，启动造纸纤维/表面瑕疵数据收集与标注', cat: 'csproj' },
       { text: '晴问算法第2-3章：C++ 语法与入门模拟', cat: 'algo' },
       { text: '数学一高数推进 + 数据结构线性表', cat: 'study' }
     ]},
-    3: { theme: 'PyTorch 跑通 + 化工毕设调研', activeTags: ['csproj', 'chem', 'fit'], tasks: [
-      { text: '计算机项目 T4：RTX 4060 独立跑通 CIFAR-10', cat: 'csproj' },
+    3: { theme: '造纸数据管道收口 + 化工毕设调研', activeTags: ['csproj', 'chem', 'fit'], tasks: [
+      { text: '计算机项目 T5(下)：完成造纸 2–3 类数据管道、5 张 Mask 叠加校验与类别占比统计', cat: 'csproj' },
       { text: '化工毕设：确认课题任务书与开始文献检索', cat: 'chem' },
       { text: '维持每周 3 练并记录卧推/肩推/体重', cat: 'fit' }
     ]},
-    4: { theme: '数据管道 + 11408 推进', activeTags: ['csproj', 'study', 'algo'], tasks: [
-      { text: '计算机项目 T5：Oxford-IIIT Pet 数据管道与可视化校验', cat: 'csproj' },
+    4: { theme: '教师基线 S0 + 11408 推进', activeTags: ['csproj', 'study', 'algo'], tasks: [
+      { text: '计算机项目 T6：在造纸数据集上训练 ResNet34-UNet 基线 S0 并记录全套指标', cat: 'csproj' },
       { text: '晴问算法第4章：排序 / 散列 / 递归 / 二分', cat: 'algo' },
       { text: '高数积分章节 + 408 栈与队列', cat: 'study' }
     ]},
-    5: { theme: '教师基线 S0 + 毕设开题', activeTags: ['csproj', 'chem', 'study'], tasks: [
-      { text: '计算机项目 T6：训练 ResNet34-UNet 基线 S0', cat: 'csproj' },
+    5: { theme: '轻量化模型 S1 + 毕设开题', activeTags: ['csproj', 'chem', 'study'], tasks: [
+      { text: '计算机项目 T7：训练 MobileNetV2-UNet 并产出造纸数据集 S0 vs S1 对照表', cat: 'csproj' },
       { text: '化工毕设：文献综述与外文翻译推进', cat: 'chem' },
       { text: '数学一阶段复盘与错题整理', cat: 'study' }
     ]},
-    6: { theme: '轻量化模型 S1', activeTags: ['csproj', 'study', 'fit'], tasks: [
-      { text: '计算机项目 T7：训练 MobileNetV2-UNet 并产出 S0/S1 对照表', cat: 'csproj' },
+    6: { theme: '逐像素 Logit 蒸馏 S2', activeTags: ['csproj', 'study', 'fit'], tasks: [
+      { text: '计算机项目 T8：逐像素 Logit 知识蒸馏 S2，更新造纸数据集 S0/S1/S2 三组对比表', cat: 'csproj' },
       { text: '408 树与二叉树推进', cat: 'study' },
       { text: '每周力量训练 + 放松休息', cat: 'fit' }
     ]},
-    7: { theme: '知识蒸馏 S2 + 机试 STL', activeTags: ['csproj', 'algo', 'chem'], tasks: [
-      { text: '计算机项目 T8：逐像素 Logit 知识蒸馏 S2', cat: 'csproj' },
+    7: { theme: '造纸小样本对比 + 机试 STL', activeTags: ['csproj', 'algo', 'chem'], tasks: [
+      { text: '计算机项目 T9：20%/30% 造纸标注稀缺小样本蒸馏对比折线图', cat: 'csproj' },
       { text: '晴问算法第6章：C++ STL 常用容器刷题', cat: 'algo' },
       { text: '化工毕设：完成开题报告初稿', cat: 'chem' }
     ]},
-    8: { theme: '小样本对比实验', activeTags: ['csproj', 'study'], tasks: [
-      { text: '计算机项目 T9：20%/30% 小样本蒸馏对比折线图', cat: 'csproj' },
+    8: { theme: 'ONNX 导出 + 多精度量化测速', activeTags: ['csproj', 'study'], tasks: [
+      { text: '计算机项目 T10(上)：ONNX 导出校验 + CPU vs RTX 4060 (GPU/TensorRT) FP32/FP16/INT8 测速与显存对比', cat: 'csproj' },
       { text: '高数多元微分 + 408 图论基础', cat: 'study' }
     ]},
-    9: { theme: 'ONNX 导出部署测速', activeTags: ['csproj', 'chem', 'fit'], tasks: [
-      { text: '计算机项目 T10：ONNX 导出误差校验与 CPU 测速', cat: 'csproj' },
+    9: { theme: 'OpenCV 物理指标后处理收口', activeTags: ['csproj', 'chem', 'fit'], tasks: [
+      { text: '计算机项目 T10(下)：接入 OpenCV 后处理自动输出孔隙率、黑点/杂质数量与面积占比，补齐硬件×精度总表', cat: 'csproj' },
       { text: '化工毕设：确定工艺流程 / 实验方案', cat: 'chem' },
       { text: '力量训练 3 次 + 阶段体重检查', cat: 'fit' }
     ]},
-    10: { theme: '失败案例归因分析', activeTags: ['csproj', 'study'], tasks: [
-      { text: '计算机项目 T11：挑出 3-5 张最差样本做图文归因', cat: 'csproj' },
+    10: { theme: '微小瑕疵与重叠纤维失败归因', activeTags: ['csproj', 'study'], tasks: [
+      { text: '计算机项目 T11：剖析 3–5 张微小黑点/重叠纤维在蒸馏与量化后的漏检和边界模糊', cat: 'csproj' },
       { text: '408 数据结构收尾，准备开启计组', cat: 'study' }
     ]},
     11: { theme: '项目仓库与技术报告', activeTags: ['csproj', 'chem'], tasks: [
-      { text: '计算机项目 T12：整理仓库、3 页技术报告与 One-Pager', cat: 'csproj' },
+      { text: '计算机项目 T12：整理仓库、3 页造纸视觉技术报告与 One-Pager', cat: 'csproj' },
       { text: '化工毕设：物料/热量衡算与模拟数据推进', cat: 'chem' }
     ]},
     12: { theme: '12 周项目收官演练', activeTags: ['csproj', 'fun'], tasks: [
-      { text: '计算机项目 T13：10 道核心面试追问模拟演练并封存项目', cat: 'csproj' },
+      { text: '计算机项目 T13：10 道核心面试追问模拟演练（含造纸交叉与量化权衡）并封存项目', cat: 'csproj' },
       { text: '项目阶段收官，安排半天/周末彻底放松', cat: 'fun' }
     ]}
   };
@@ -1384,20 +1386,20 @@ function buildDefault2027Weeks() {
 
 function createDefaultMonthlyPlans() {
   return [
-    { month: 1, phase: '项目与基础启动', activeTags: ['csproj', 'study', 'chem', 'fit'], tasks: [
-      { id: uid(), text: '计算机项目推进 W1–W5（环境、CIFAR-10、数据管道、S0）', cat: 'csproj', done: false },
+    { month: 1, phase: '速通热身 + 造纸基线', activeTags: ['csproj', 'study', 'chem', 'fit'], tasks: [
+      { id: uid(), text: '计算机项目推进 W1–W5（1.5 周速通热身、造纸纤维/瑕疵数据管道 T5、S0、S1）', cat: 'csproj', done: false },
       { id: uid(), text: '数学一高数启动 + 408 数据结构起步', cat: 'study', done: false },
       { id: uid(), text: '化工毕设选题确认与文献调研', cat: 'chem', done: false },
       { id: uid(), text: '每周 3 练习惯定型', cat: 'fit', done: false }
     ]},
-    { month: 2, phase: '项目核心实验', activeTags: ['csproj', 'algo', 'study', 'chem'], tasks: [
-      { id: uid(), text: '计算机项目推进 W6–W9（S1、Logit 蒸馏 S2、小样本、ONNX）', cat: 'csproj', done: false },
+    { month: 2, phase: '蒸馏与量化部署', activeTags: ['csproj', 'algo', 'study', 'chem'], tasks: [
+      { id: uid(), text: '计算机项目推进 W6–W9（Logit 蒸馏 S2、20%/30% 造纸小样本、ONNX/RTX 4060 FP32/FP16/INT8 + OpenCV 物理指标）', cat: 'csproj', done: false },
       { id: uid(), text: '晴问算法第2–6章打牢 C++ 与 STL 基础', cat: 'algo', done: false },
       { id: uid(), text: '高数继续推进 + 数据结构主干完成', cat: 'study', done: false },
       { id: uid(), text: '化工毕设开题报告定稿', cat: 'chem', done: false }
     ]},
     { month: 3, phase: '12周项目收官', activeTags: ['csproj', 'study', 'chem', 'fun'], tasks: [
-      { id: uid(), text: '计算机项目完成 W10–W12（失败归因、技术报告、面试演练）并封存', cat: 'csproj', done: false },
+      { id: uid(), text: '计算机项目完成 W10–W12（微小瑕疵/重叠纤维归因、技术报告、面试演练）并封存', cat: 'csproj', done: false },
       { id: uid(), text: '408 开启计算机组成原理 + 数学一基础推进', cat: 'study', done: false },
       { id: uid(), text: '化工毕设工艺计算 / 核心实验启动', cat: 'chem', done: false },
       { id: uid(), text: '项目封存后短途放松一次', cat: 'fun', done: false }
@@ -1485,11 +1487,53 @@ function isUntouchedV3Monthly(plans) {
   return plans[0]?.phase === '筑基启动' && plans[11]?.phase === '决战收官';
 }
 
+function upgradeCsProjectV1ToV2(oldProj) {
+  const fresh = createDefaultCsProject();
+  if (!oldProj || !Array.isArray(oldProj.stages)) return fresh;
+  const oldTaskMap = {};
+  oldProj.stages.forEach(st => {
+    (st.tasks || []).forEach(t => { if (t && t.id) oldTaskMap[t.id] = t; });
+  });
+  const carryIds = new Set(['T2', 'T3', 'T6', 'T7', 'T8', 'T9', 'T12', 'T13']);
+  fresh.stages.forEach(st => {
+    st.tasks.forEach(t => {
+      if (!carryIds.has(t.id) || !oldTaskMap[t.id]) return;
+      const oldSteps = oldTaskMap[t.id].steps || [];
+      t.steps.forEach((step, idx) => {
+        if (oldSteps[idx] && oldSteps[idx].done) step.done = true;
+      });
+    });
+  });
+  return fresh;
+}
+
+const V4_WEEK_CSPROJ_MAP = {
+  '计算机项目 T1+T2：Python 词频脚本 & 双机 GPU 环境': '计算机项目 T1+T2+T3：1–2 天结果倒推 Python、双机 RTX 4060 环境与分割核心概念',
+  '计算机项目 T3：复盘鱼书与语义分割概念': '计算机项目 T4+T5(上)：2–3 天速通 CIFAR-10 模板，启动造纸纤维/表面瑕疵数据收集与标注',
+  '计算机项目 T4：RTX 4060 独立跑通 CIFAR-10': '计算机项目 T5(下)：完成造纸 2–3 类数据管道、5 张 Mask 叠加校验与类别占比统计',
+  '计算机项目 T5：Oxford-IIIT Pet 数据管道与可视化校验': '计算机项目 T6：在造纸数据集上训练 ResNet34-UNet 基线 S0 并记录全套指标',
+  '计算机项目 T6：训练 ResNet34-UNet 基线 S0': '计算机项目 T7：训练 MobileNetV2-UNet 并产出造纸数据集 S0 vs S1 对照表',
+  '计算机项目 T7：训练 MobileNetV2-UNet 并产出 S0/S1 对照表': '计算机项目 T8：逐像素 Logit 知识蒸馏 S2，更新造纸数据集 S0/S1/S2 三组对比表',
+  '计算机项目 T8：逐像素 Logit 知识蒸馏 S2': '计算机项目 T9：20%/30% 造纸标注稀缺小样本蒸馏对比折线图',
+  '计算机项目 T9：20%/30% 小样本蒸馏对比折线图': '计算机项目 T10(上)：ONNX 导出校验 + CPU vs RTX 4060 (GPU/TensorRT) FP32/FP16/INT8 测速与显存对比',
+  '计算机项目 T10：ONNX 导出误差校验与 CPU 测速': '计算机项目 T10(下)：接入 OpenCV 后处理自动输出孔隙率、黑点/杂质数量与面积占比，补齐硬件×精度总表',
+  '计算机项目 T11：挑出 3-5 张最差样本做图文归因': '计算机项目 T11：剖析 3–5 张微小黑点/重叠纤维在蒸馏与量化后的漏检和边界模糊',
+  '计算机项目 T12：整理仓库、3 页技术报告与 One-Pager': '计算机项目 T12：整理仓库、3 页造纸视觉技术报告与 One-Pager',
+  '计算机项目 T13：10 道核心面试追问模拟演练并封存项目': '计算机项目 T13：10 道核心面试追问模拟演练（含造纸交叉与量化权衡）并封存项目'
+};
+
+const V4_MONTH_CSPROJ_MAP = {
+  '计算机项目推进 W1–W5（环境、CIFAR-10、数据管道、S0）': '计算机项目推进 W1–W5（1.5 周速通热身、造纸纤维/瑕疵数据管道 T5、S0、S1）',
+  '计算机项目推进 W6–W9（S1、Logit 蒸馏 S2、小样本、ONNX）': '计算机项目推进 W6–W9（Logit 蒸馏 S2、20%/30% 造纸小样本、ONNX/RTX 4060 FP32/FP16/INT8 + OpenCV 物理指标）',
+  '计算机项目完成 W10–W12（失败归因、技术报告、面试演练）并封存': '计算机项目完成 W10–W12（微小瑕疵/重叠纤维归因、技术报告、面试演练）并封存'
+};
+
 function normalizeState(raw) {
   const def = createDefaultData();
   if (!raw || typeof raw !== 'object') return def;
 
-  const isLegacy = !raw.schemaVersion || raw.schemaVersion < CURRENT_SCHEMA_VERSION;
+  const prevVer = Number(raw.schemaVersion || 0);
+  const isLegacy = prevVer < CURRENT_SCHEMA_VERSION;
   const out = { ...def, ...raw, schemaVersion: CURRENT_SCHEMA_VERSION };
 
   if (!out.dailyLogs || typeof out.dailyLogs !== 'object') out.dailyLogs = {};
@@ -1503,20 +1547,34 @@ function normalizeState(raw) {
 
   if (!out.csProject || !Array.isArray(out.csProject.stages)) {
     out.csProject = def.csProject;
+  } else if (Number(out.csProject.version || 1) < CURRENT_CS_PROJECT_VERSION) {
+    out.csProject = upgradeCsProjectV1ToV2(out.csProject);
   }
 
   if (!Array.isArray(out.weeklyPlans)) {
     out.weeklyPlans = def.weeklyPlans;
   } else {
-    out.weeklyPlans = out.weeklyPlans.map(w => ({
-      id: w.id || uid(),
-      month: Number(w.month) || 1,
-      title: w.title || '未命名周',
-      dateRange: w.dateRange || '',
-      theme: w.theme || '',
-      activeTags: Array.isArray(w.activeTags) ? w.activeTags.map(mapLegacyCat).filter(c => TAG_KEYS.includes(c)) : [],
-      tasks: Array.isArray(w.tasks) ? w.tasks.map(t => ({ ...t, id: t.id || uid(), cat: mapLegacyCat(t.cat), done: Boolean(t.done) })) : []
-    }));
+    out.weeklyPlans = out.weeklyPlans.map((w, idx) => {
+      const tasks = Array.isArray(w.tasks) ? w.tasks.map(t => {
+        let text = t.text;
+        if (prevVer < 5 && !t.done && V4_WEEK_CSPROJ_MAP[text]) text = V4_WEEK_CSPROJ_MAP[text];
+        return { ...t, id: t.id || uid(), text, cat: mapLegacyCat(t.cat), done: Boolean(t.done) };
+      }) : [];
+      let theme = w.theme || '';
+      if (prevVer < 5 && def.weeklyPlans[idx] && w.title === def.weeklyPlans[idx].title && idx < 12) {
+        const oldThemes = ['项目热身启动','神经网络概念 + 晴问起步','PyTorch 跑通 + 化工毕设调研','数据管道 + 11408 推进','教师基线 S0 + 毕设开题','轻量化模型 S1','知识蒸馏 S2 + 机试 STL','小样本对比实验','ONNX 导出部署测速','失败案例归因分析','项目仓库与技术报告','12 周项目收官演练'];
+        if (theme === oldThemes[idx]) theme = def.weeklyPlans[idx].theme;
+      }
+      return {
+        id: w.id || uid(),
+        month: Number(w.month) || 1,
+        title: w.title || '未命名周',
+        dateRange: w.dateRange || '',
+        theme,
+        activeTags: Array.isArray(w.activeTags) ? w.activeTags.map(mapLegacyCat).filter(c => TAG_KEYS.includes(c)) : [],
+        tasks
+      };
+    });
   }
 
   if (!Array.isArray(out.monthlyPlans) || out.monthlyPlans.length === 0) {
@@ -1525,11 +1583,18 @@ function normalizeState(raw) {
     out.monthlyPlans = def.monthlyPlans;
   } else {
     out.monthlyPlans = out.monthlyPlans.map((m, i) => {
-      const tasks = Array.isArray(m.tasks) ? m.tasks.map(t => ({ ...t, id: t.id || uid(), cat: mapLegacyCat(t.cat), done: Boolean(t.done) })) : [];
+      const tasks = Array.isArray(m.tasks) ? m.tasks.map(t => {
+        let text = t.text;
+        if (prevVer < 5 && !t.done && V4_MONTH_CSPROJ_MAP[text]) text = V4_MONTH_CSPROJ_MAP[text];
+        return { ...t, id: t.id || uid(), text, cat: mapLegacyCat(t.cat), done: Boolean(t.done) };
+      }) : [];
+      let phase = m.phase || '';
+      if (prevVer < 5 && i === 0 && phase === '项目与基础启动') phase = '速通热身 + 造纸基线';
+      if (prevVer < 5 && i === 1 && phase === '项目核心实验') phase = '蒸馏与量化部署';
       const derivedTags = [...new Set(tasks.map(t => t.cat).filter(c => TAG_KEYS.includes(c)))];
       return {
         month: m.month || (i + 1),
-        phase: m.phase || '',
+        phase,
         activeTags: Array.isArray(m.activeTags) ? m.activeTags.map(mapLegacyCat).filter(c => TAG_KEYS.includes(c)) : derivedTags,
         tasks
       };
@@ -1555,7 +1620,14 @@ let csTaskModalContext = null;
 function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return normalizeState(JSON.parse(raw));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const migrated = normalizeState(parsed);
+      if (Number(parsed?.schemaVersion || 0) < CURRENT_SCHEMA_VERSION) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (_) {}
+      }
+      return migrated;
+    }
   } catch (e) {}
   return createDefaultData();
 }
