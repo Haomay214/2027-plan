@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>2027 计划与生活看板 Pro</title>
+<title>2027 计划与生活看板 Pro · 28考研</title>
 <style>
   :root {
     --bg: #f4f6f9;
@@ -13,12 +13,18 @@
     --border: #e2e8f0;
     --study: #3b82f6;
     --study-bg: #eff6ff;
-    --proj: #8b5cf6;
-    --proj-bg: #f5f3ff;
+    --algo: #0891b2;
+    --algo-bg: #ecfeff;
+    --csproj: #8b5cf6;
+    --csproj-bg: #f5f3ff;
+    --chem: #e11d48;
+    --chem-bg: #fff1f2;
     --fit: #10b981;
     --fit-bg: #ecfdf5;
     --fun: #f59e0b;
     --fun-bg: #fffbeb;
+    --none: #64748b;
+    --none-bg: #f1f5f9;
     --danger: #ef4444;
     --radius: 14px;
     --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
@@ -30,9 +36,9 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding-bottom: 48px;
+    padding-bottom: 52px;
   }
-  .container { max-width: 1100px; margin: 0 auto; padding: 14px; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 14px; }
 
   /* Header */
   header {
@@ -75,7 +81,7 @@
   /* Stats */
   .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 10px;
     margin-bottom: 14px;
   }
@@ -83,11 +89,12 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 12px 14px;
+    padding: 11px 13px;
     box-shadow: var(--shadow);
   }
-  .stat-label { font-size: 12px; color: var(--muted); }
-  .stat-value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .stat-label { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat-value { font-size: 18px; font-weight: 700; margin-top: 3px; }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
 
   /* Tabs */
   .tabs {
@@ -103,7 +110,7 @@
   }
   .tab-btn {
     flex: 1;
-    min-width: 78px;
+    min-width: 88px;
     border: none;
     background: transparent;
     padding: 9px 10px;
@@ -128,9 +135,35 @@
     white-space: nowrap;
   }
   .tag-study { background: var(--study-bg); color: var(--study); }
-  .tag-proj { background: var(--proj-bg); color: var(--proj); }
+  .tag-algo { background: var(--algo-bg); color: var(--algo); }
+  .tag-csproj { background: var(--csproj-bg); color: var(--csproj); }
+  .tag-chem { background: var(--chem-bg); color: var(--chem); }
   .tag-fit { background: var(--fit-bg); color: var(--fit); }
   .tag-fun { background: var(--fun-bg); color: var(--fun); }
+  .tag-none { background: var(--none-bg); color: var(--none); }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .pill-btn:hover { border-color: #94a3b8; color: var(--text); }
+  .pill-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
 
   /* Cards & Calendar */
   .card {
@@ -175,17 +208,11 @@
   .cal-day.selected { border: 2px solid var(--text); background: #f8fafc; }
   .cal-day-top { display: flex; justify-content: space-between; align-items: center; }
   .cal-day-num { font-size: 13px; font-weight: 600; }
-  .diary-badge { font-size: 10px; line-height: 1; }
-  .cal-dots { display: flex; gap: 3px; flex-wrap: wrap; }
-  .dot { width: 6px; height: 6px; border-radius: 50%; }
-  .dot-study { background: var(--study); }
-  .dot-proj { background: var(--proj); }
-  .dot-fit { background: var(--fit); }
-  .dot-fun { background: var(--fun); }
-  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .cal-badges { display: flex; gap: 2px; font-size: 10px; line-height: 1; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--muted); }
   .legend span { display: inline-flex; align-items: center; gap: 4px; }
 
-  /* Sub-tabs inside Daily Panel */
+  /* Sub-tabs */
   .sub-tabs {
     display: flex;
     gap: 6px;
@@ -198,7 +225,7 @@
     flex: 1;
     border: none;
     background: transparent;
-    padding: 6px;
+    padding: 7px 10px;
     border-radius: 7px;
     font-size: 13px;
     font-weight: 600;
@@ -211,11 +238,20 @@
   .section-title {
     font-size: 15px;
     font-weight: 700;
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 10px;
+    min-height: 22px;
   }
   .task-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
   .task-item {
@@ -244,18 +280,18 @@
     flex: 1; min-width: 120px; padding: 8px 10px;
     border: 1px solid var(--border); border-radius: 9px; font-size: 14px;
   }
-  .add-row select { padding: 8px; border: 1px solid var(--border); border-radius: 9px; background: #fff; }
+  .add-row select { padding: 8px; border: 1px solid var(--border); border-radius: 9px; background: #fff; max-width: 130px; }
 
   /* Diary & Photos */
   textarea.diary-box {
     width: 100%;
-    min-height: 150px;
+    min-height: 210px;
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: 10px;
     resize: vertical;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.65;
     background: #fafafa;
   }
   textarea.diary-box:focus { outline: none; border-color: var(--text); background: #fff; }
@@ -281,13 +317,29 @@
     font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
 
-  /* Progress Bars (11408 & Math) */
-  .prog-section-title { font-size: 15px; font-weight: 700; margin: 4px 0 10px; color: var(--text); }
+  /* Progress View */
+  .prog-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 6px 0 10px;
+  }
+  .prog-section-title { font-size: 15px; font-weight: 700; margin: 0; color: var(--text); }
+  .prog-overall-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
   .prog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
     gap: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
   }
   .subject-card {
     background: var(--card);
@@ -302,9 +354,10 @@
     align-items: center;
     cursor: pointer;
     user-select: none;
+    gap: 8px;
   }
-  .subject-head h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 6px; }
-  .subject-pct { font-size: 14px; font-weight: 700; color: var(--study); }
+  .subject-head h3 { margin: 0; font-size: 14.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .subject-pct { font-size: 14px; font-weight: 700; white-space: nowrap; }
   .bar-track {
     width: 100%;
     height: 9px;
@@ -326,16 +379,172 @@
   }
   .chapters-wrap.open { display: block; }
 
+  /* 12-Week CS Project Embedded View */
+  .cs-hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .cs-hero h2 { margin: 0 0 6px; font-size: 19px; }
+  .cs-hero .subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .meta-pill { font-size: 12px; background: #f1f5f9; color: #334155; padding: 4px 10px; border-radius: 99px; }
+  .cs-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 14px 0 6px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cs-stage-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 22px 0 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--csproj);
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .cs-task-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, opacity 0.2s;
+  }
+  .cs-task-card.completed { border-color: #a7f3d0; background: #fcfefd; }
+  .cs-task-card.locked { opacity: 0.88; }
+  .cs-task-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .cs-task-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cs-task-id {
+    font-size: 12px; font-weight: 700;
+    color: var(--csproj); background: var(--csproj-bg);
+    padding: 2px 8px; border-radius: 6px;
+  }
+  .cs-task-card.completed .cs-task-id { color: #059669; background: var(--fit-bg); }
+  .cs-task-name { margin: 0; font-size: 15.5px; font-weight: 700; }
+  .cs-task-card.completed .cs-task-name { text-decoration: line-through; color: var(--muted); }
+  .cs-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .week-badge { font-size: 11.5px; font-weight: 600; color: #475569; background: #f1f5f9; padding: 3px 8px; border-radius: 6px; }
+  .status-badge { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 99px; }
+  .status-done { background: var(--fit-bg); color: #059669; }
+  .status-ready { background: var(--study-bg); color: #2563eb; }
+  .status-locked { background: var(--fun-bg); color: #d97706; }
+  .prereq-line {
+    font-size: 12.5px; color: var(--muted);
+    margin-bottom: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+  }
+  .prereq-chip {
+    display: inline-block; font-size: 11.5px; font-weight: 600;
+    padding: 1px 7px; border-radius: 5px;
+    background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;
+  }
+  .prereq-chip.met { background: var(--fit-bg); color: #059669; border-color: #a7f3d0; }
+  .cs-steps { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 7px; }
+  .cs-step-row { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; }
+  .cs-step-row input[type="checkbox"] { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--csproj); cursor: pointer; flex-shrink: 0; }
+  .cs-step-row.done .cs-step-text { color: var(--muted); text-decoration: line-through; }
+  .cs-step-text { flex: 1; }
+  .criteria {
+    font-size: 13px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 8px;
+    padding: 8px 11px;
+    color: #334155;
+    margin-bottom: 8px;
+  }
+  .doc-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .doc-card h3 { margin: 0 0 10px; font-size: 16px; }
+  .doc-card p, .doc-card li { font-size: 14px; color: #334155; line-height: 1.7; }
+  .callout {
+    background: var(--study-bg);
+    border-left: 4px solid var(--study);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #1e3a8a;
+    margin: 10px 0;
+  }
+  .doc-table-wrap { overflow-x: auto; }
+  table.doc-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+  table.doc-table th, table.doc-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  table.doc-table th { background: #f8fafc; font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+
   /* Weekly & Monthly */
+  .week-toolbar, .month-toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
   .week-grid, .month-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 12px;
   }
   .phase-pill {
     font-size: 11px; padding: 3px 8px; border-radius: 99px;
     background: #f1f5f9; color: #475569; font-weight: 600;
   }
+  .empty-hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 10px;
+    text-align: center;
+    background: #f8fafc;
+    border-radius: 9px;
+    border: 1px dashed var(--border);
+  }
+
+  /* Tag checkbox picker in modals */
+  .tag-check-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .tag-check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    font-size: 12.5px;
+    cursor: pointer;
+    user-select: none;
+    background: #fff;
+  }
+  .tag-check-item input { margin: 0; accent-color: var(--text); }
 
   /* Modals */
   .modal-backdrop {
@@ -363,7 +572,7 @@
   .modal-head h3 { margin: 0; font-size: 16px; }
   .modal-field { margin-bottom: 10px; }
   .modal-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-  .modal-field input, .modal-field select {
+  .modal-field input, .modal-field select, .modal-field textarea {
     width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px;
   }
 
@@ -417,6 +626,9 @@
   }
   .toast.show { opacity: 1; }
 
+  @media (max-width: 960px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (max-width: 780px) {
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .cal-layout { grid-template-columns: 1fr; }
@@ -429,8 +641,8 @@
 <div class="container">
   <header>
     <div class="title-group">
-      <h1>2027 计划与生活看板</h1>
-      <p>11408 · 毕设 · 健身与日记</p>
+      <h1>2027 计划与生活看板 · 28考研</h1>
+      <p>11408 · 机试(晴问) · 计算机项目(12周) · 化工毕设 · 健身与日记</p>
     </div>
     <div class="header-actions">
       <button class="btn btn-sm btn-fit" onclick="openFitnessModal()">📈 健身曲线</button>
@@ -443,31 +655,41 @@
 
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-label">距 2027 考研 (12/25)</div>
+      <div class="stat-label">距 2028 考研 (27/12/25)</div>
       <div class="stat-value" id="statCountdown">-- 天</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">数学一总进度</div>
-      <div class="stat-value" id="statMathPct" style="color:var(--study)">0%</div>
+      <div class="stat-label">数学一 / 408</div>
+      <div class="stat-value" id="stat11408Pct" style="color:var(--study)">0% / 0%</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">408 总进度</div>
-      <div class="stat-value" id="stat408Pct" style="color:var(--proj)">0%</div>
+      <div class="stat-label">机试 (晴问算法)</div>
+      <div class="stat-value" id="statAlgoPct" style="color:var(--algo)">0%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">计算机项目 (12周)</div>
+      <div class="stat-value" id="statCsProjPct" style="color:var(--csproj)">0/13</div>
+      <div class="stat-sub" id="statCsProjSub">0%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">化工毕设</div>
+      <div class="stat-value" id="statChemPct" style="color:var(--chem)">0%</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">最新体重 / 卧推</div>
-      <div class="stat-value" id="statFitLatest" style="color:var(--fit);font-size:17px;">-- / --</div>
+      <div class="stat-value" id="statFitLatest" style="color:var(--fit);font-size:16px;">-- / --</div>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('calendar', this)">日历 & 日记</button>
-    <button class="tab-btn" onclick="switchTab('progress', this)">11408 进度</button>
-    <button class="tab-btn" onclick="switchTab('weekly', this)">每周计划</button>
-    <button class="tab-btn" onclick="switchTab('monthly', this)">每月规划</button>
+    <button class="tab-btn active" data-tab="calendar" onclick="switchTab('calendar', this)">日历 & 日记</button>
+    <button class="tab-btn" data-tab="progress" onclick="switchTab('progress', this)">进度总览</button>
+    <button class="tab-btn" data-tab="csproject" onclick="switchTab('csproject', this)">计算机项目</button>
+    <button class="tab-btn" data-tab="weekly" onclick="switchTab('weekly', this)">每周计划</button>
+    <button class="tab-btn" data-tab="monthly" onclick="switchTab('monthly', this)">每月规划</button>
   </div>
 
-  <!-- VIEW 1: CALENDAR & DIARY -->
+  <!-- VIEW 1: CALENDAR & DIARY (NO DAILY TASKS) -->
   <section id="view-calendar" class="view active">
     <div class="cal-layout">
       <div class="card">
@@ -481,84 +703,192 @@
         </div>
         <div class="cal-days" id="calDays"></div>
         <div class="legend">
-          <span><i class="dot dot-study"></i>11408</span>
-          <span><i class="dot dot-proj"></i>毕设</span>
-          <span><i class="dot dot-fit"></i>健身</span>
-          <span><i class="dot dot-fun"></i>娱乐</span>
-          <span>📝 有日记/图</span>
+          <span>📝 有日记/照片</span>
+          <span>💪 有健身记录</span>
         </div>
       </div>
 
       <div class="card">
         <div class="section-title">
           <span id="selectedDateLabel">2027-01-01</span>
-          <button class="btn btn-sm" onclick="copyWeeklyToSelectedDate()">导入周计划</button>
+          <button class="btn btn-sm btn-fit" onclick="openFitnessModal(selectedDate)">+ 记录当日健身</button>
         </div>
-
-        <div class="sub-tabs">
-          <button class="sub-tab-btn active" id="subBtnTasks" onclick="switchDailySubTab('tasks')">✅ 打卡任务</button>
-          <button class="sub-tab-btn" id="subBtnDiary" onclick="switchDailySubTab('diary')">📝 日记 & 照片</button>
+        <textarea id="dailyNote" class="diary-box" placeholder="写下今天的心情、刷题复盘、实验进展，或者出去玩了什么..." oninput="saveDailyNote()"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+          <span style="font-size:12px;color:var(--muted);">今日照片（自动压缩保存）</span>
+          <button class="btn btn-sm btn-primary" onclick="document.getElementById('diaryPhotoInput').click()">+ 添加照片</button>
+          <input type="file" id="diaryPhotoInput" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)" />
         </div>
-
-        <!-- Daily Tasks -->
-        <div id="dailySubTasks">
-          <div class="task-list" id="dailyTaskList"></div>
-          <div class="add-row">
-            <input type="text" id="newDailyText" placeholder="添加当天任务..." />
-            <select id="newDailyCat">
-              <option value="study">11408</option>
-              <option value="proj">毕设</option>
-              <option value="fit">健身</option>
-              <option value="fun">娱乐</option>
-            </select>
-            <button class="btn btn-primary" onclick="addDailyTask()">添加</button>
-          </div>
-        </div>
-
-        <!-- Daily Diary & Photos -->
-        <div id="dailySubDiary" style="display:none;">
-          <textarea id="dailyNote" class="diary-box" placeholder="写下今天的心情、刷题复盘、或者出去玩了什么..." oninput="saveDailyNote()"></textarea>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-            <span style="font-size:12px;color:var(--muted);">今日照片（自动压缩保存）</span>
-            <button class="btn btn-sm btn-primary" onclick="document.getElementById('diaryPhotoInput').click()">+ 添加照片</button>
-            <input type="file" id="diaryPhotoInput" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)" />
-          </div>
-          <div class="photo-grid" id="dailyPhotoGrid"></div>
-        </div>
+        <div class="photo-grid" id="dailyPhotoGrid"></div>
       </div>
     </div>
   </section>
 
-  <!-- VIEW 2: 11408 & MATH PROGRESS -->
+  <!-- VIEW 2: ALL PROGRESS BARS -->
   <section id="view-progress" class="view">
-    <div class="prog-section-title">📐 数学一进度（点击卡片展开章节）</div>
+    <div class="prog-section-head">
+      <div class="prog-section-title">🚀 计算机项目进度（12 周复试 / 修考项目）</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="prog-overall-pill" id="progCsProjPill" style="color:var(--csproj);">0 / 13 任务 (0%)</span>
+        <button class="btn btn-sm btn-primary" onclick="jumpToTab('csproject')">打开完整 12 周清单 →</button>
+      </div>
+    </div>
+    <div class="prog-grid" id="csProjSummaryGrid"></div>
+
+    <div class="prog-section-head">
+      <div class="prog-section-title">🧪 化工毕业设计进度（点击卡片展开节点，可自定义增删改）</div>
+      <span class="prog-overall-pill" id="progChemPill" style="color:var(--chem);">总进度 0%</span>
+    </div>
+    <div class="prog-grid" id="chemProgGrid"></div>
+
+    <div class="prog-section-head">
+      <div class="prog-section-title">⌨️ 机试进度（晴问算法 / 《算法笔记》章节，点击展开小节）</div>
+      <span class="prog-overall-pill" id="progAlgoPill" style="color:var(--algo);">总进度 0%</span>
+    </div>
+    <div class="prog-grid" id="algoProgGrid"></div>
+
+    <div class="prog-section-head">
+      <div class="prog-section-title">📐 数学一进度（点击卡片展开章节）</div>
+      <span class="prog-overall-pill" id="progMathPill" style="color:var(--study);">总进度 0%</span>
+    </div>
     <div class="prog-grid" id="mathProgGrid"></div>
 
-    <div class="prog-section-title">💻 408 专业课进度（点击卡片展开章节）</div>
+    <div class="prog-section-head">
+      <div class="prog-section-title">💻 408 专业课进度（点击卡片展开章节）</div>
+      <span class="prog-overall-pill" id="prog408Pill" style="color:var(--csproj);">总进度 0%</span>
+    </div>
     <div class="prog-grid" id="cs408ProgGrid"></div>
   </section>
 
-  <!-- VIEW 3: WEEKLY -->
-  <section id="view-weekly" class="view">
-    <div class="card" style="margin-bottom:14px;">
-      <div class="section-title"><span>本周核心重点</span></div>
-      <div class="task-list" id="weekFocusList"></div>
-      <div class="add-row">
-        <input type="text" id="newWeekFocusText" placeholder="添加本周重点目标..." />
-        <select id="newWeekFocusCat">
-          <option value="study">11408</option>
-          <option value="proj">毕设</option>
-          <option value="fit">健身</option>
-          <option value="fun">娱乐</option>
-        </select>
-        <button class="btn btn-primary" onclick="addWeekFocus()">添加</button>
+  <!-- VIEW 3: 12-WEEK CS PROJECT FULL MODULE -->
+  <section id="view-csproject" class="view">
+    <div class="cs-hero">
+      <h2>12 周复试 / 修考项目任务清单</h2>
+      <p class="subtitle">目标院校：东京大学 · 东京科学大学 · 浙江大学 · 上海交通大学 ｜ 兼顾笔试 · 新手友好务实版</p>
+      <div class="meta-row">
+        <span class="meta-pill">总周期：12 周（T1–T13）</span>
+        <span class="meta-pill">每日投入：2–2.5 小时</span>
+        <span class="meta-pill">设备：Mac 写代码 + RTX 4060 跑训练</span>
       </div>
+      <div class="cs-progress-header">
+        <span>总体进度（勾选会自动保存并随私有库同步）</span>
+        <strong id="csHeroProgressText">0 / 13 任务已完成 (0%)</strong>
+      </div>
+      <div class="bar-track" style="height:10px;margin:0;">
+        <div class="bar-fill" id="csHeroProgressFill" style="width:0%;background:linear-gradient(90deg, #2563eb, #10b981);"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <div class="sub-tabs" style="margin:0;min-width:290px;">
+        <button class="sub-tab-btn active" id="csSubBtnTasks" onclick="switchCsSubTab('tasks')">12 周任务清单（可勾选/修改）</button>
+        <button class="sub-tab-btn" id="csSubBtnEval" onclick="switchCsSubTab('eval')">项目评估与降级规则</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm btn-primary" onclick="openCsTaskModal()">+ 新增任务</button>
+        <button class="btn btn-sm btn-danger" onclick="resetCsProjectChecks()">重置勾选</button>
+      </div>
+    </div>
+
+    <div id="csSubTasks"></div>
+
+    <div id="csSubEval" style="display:none;">
+      <div class="doc-card">
+        <h3>一、为什么不堆砌高难度技术？</h3>
+        <p>面对东大、东京科学大、浙大、上交这个梯队，新手最容易掉进的坑是为了显得“高端”把项目做得太复杂，结果卡在环境报错和调参里，12 周过去没跑完，还拖垮了笔试。</p>
+        <p>顶尖院校面试官在这个阶段并不指望本科生做出顶会创新，真正看重三件事：<strong>是不是自己亲手跑完的、实验是不是严格控制变量、用到的每一个参数和失败案例能不能讲透</strong>。</p>
+        <div class="callout">
+          核心原则：宁可交一个小的、真的、每个细节都答得上的项目，也绝不碰一个大的、跑不通的项目。
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <h3>二、12 周务实版的关键减负设计</h3>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">模块</th>
+                <th style="width:28%;">放弃的高危/耗时项</th>
+                <th style="width:30%;">改用的稳妥方案</th>
+                <th style="width:24%;">为什么依然够格</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>前期打基础</strong></td>
+                <td>压缩成 1–2 周急行军</td>
+                <td>留足 <strong>3 周（W1–W3）</strong>：Python 手感 → 鱼书核心 → CIFAR-10</td>
+                <td>贴合“学过但不熟”的现状，先治好报错恐惧</td>
+              </tr>
+              <tr>
+                <td><strong>项目数量</strong></td>
+                <td>硬塞 CIFAR-100 + 分割两个项目</td>
+                <td>彻底砍掉项目一，12 周只打透 <strong>1 个主项目</strong></td>
+                <td>保笔试时间，把精力集中在压轴作品</td>
+              </tr>
+              <tr>
+                <td><strong>主数据集</strong></td>
+                <td>手动解析 RGB 调色板的 CamVid</td>
+                <td>官方 <code>OxfordIIITPet</code>（一行自动下载，4060 跑 <code>256×256</code>）</td>
+                <td>零数据读取坑，迭代快，归因同样深入</td>
+              </tr>
+              <tr>
+                <td><strong>轻量化与蒸馏</strong></td>
+                <td>写 hook 抽中间层的特征蒸馏 CWD</td>
+                <td>SMP 一行换 MobileNetV2 + 10 行 Logit 蒸馏 + <strong>20%/30% 小样本对比</strong></td>
+                <td>代码量极少，但小样本折线图科研味极强</td>
+              </tr>
+              <tr>
+                <td><strong>部署加速</strong></td>
+                <td>易踩雷的 ONNX INT8 静态量化校准</td>
+                <td>标准 <code>torch.onnx.export</code> + <code>onnxruntime</code> CPU 测速</td>
+                <td>20 行标准代码补齐部署闭环，不卡死</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <h3>三、不同学校的面试展示侧重点</h3>
+        <ul>
+          <li><strong>东京大学 / 东京科学大学</strong>：重点讲 <strong>20%/30% 小样本蒸馏对比</strong>（标注稀缺下的实验发现）和 <strong>3–5 张失败案例的深度归因</strong>。</li>
+          <li><strong>浙江大学 / 上海交通大学</strong>：重点讲 <strong>严格控制变量的四组对比表</strong>（mIoU、Dice、参数量、FLOPs、ONNX 推理速度）以及<strong>一键复现的规范代码仓库</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="doc-card">
+        <h3>四、笔试压力大时的降级保底规则</h3>
+        <ul>
+          <li><strong>情况 A（时间不够）</strong>：跳过 <code>T9</code>（小样本对比），<code>T12</code> 的前置直接变为 <code>T10</code>、<code>T11</code>，省下整整 1 周给笔试。</li>
+          <li><strong>情况 B（极限保底）</strong>：跳过 <code>T8</code>、<code>T9</code>、<code>T10</code>，只完成 <code>T1–T7</code> + <code>T11</code>（用 S0/S1 做失败归因）+ <code>T12</code>、<code>T13</code>，确保交出一个干净、真实、讲得清的完整项目。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: WEEKLY PLANS (NO DAILY ROUTINE) -->
+  <section id="view-weekly" class="view">
+    <div class="week-toolbar">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>2027 每周计划（自由修改，各标签按需参与）</span>
+        <button class="btn btn-sm btn-primary" onclick="openWeekMetaModal(null)">+ 新增周计划</button>
+      </div>
+      <div class="filter-bar" id="weekMonthFilter"></div>
+      <div class="filter-bar" id="weekTagFilter" style="margin-bottom:0;"></div>
     </div>
     <div class="week-grid" id="weekGrid"></div>
   </section>
 
-  <!-- VIEW 4: MONTHLY -->
+  <!-- VIEW 5: MONTHLY PLANS -->
   <section id="view-monthly" class="view">
+    <div class="month-toolbar">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>2027 每月规划（面向 2028 考研，自由修改，标签非必选）</span>
+      </div>
+      <div class="filter-bar" id="monthTagFilter" style="margin-bottom:0;"></div>
+    </div>
     <div class="month-grid" id="monthGrid"></div>
   </section>
 </div>
@@ -621,7 +951,7 @@
     </p>
     <div class="modal-field">
       <label>私有仓库名 (格式：你的用户名/仓库名)</label>
-      <input type="text" id="syncRepo" placeholder="例如：yourname/my-2027-data" />
+      <input type="text" id="syncRepo" placeholder="例如：Haomay214/my-2027-data" />
     </div>
     <div class="modal-field">
       <label>GitHub Token (仅保存在当前设备本地)</label>
@@ -635,11 +965,11 @@
   </div>
 </div>
 
-<!-- MODAL 3: EDIT TASK -->
+<!-- MODAL 3: EDIT TASK / CHAPTER -->
 <div class="modal-backdrop" id="editModal">
-  <div class="modal" style="max-width:400px;">
+  <div class="modal" style="max-width:420px;">
     <div class="modal-head">
-      <h3>编辑内容</h3>
+      <h3 id="editModalTitle">编辑内容</h3>
       <button class="btn btn-sm" onclick="closeBackdrop('editModal')">取消</button>
     </div>
     <div class="modal-field">
@@ -647,19 +977,88 @@
       <input type="text" id="modalText" />
     </div>
     <div class="modal-field" id="modalCatWrap">
-      <label>分类</label>
-      <select id="modalCat">
-        <option value="study">11408</option>
-        <option value="proj">毕设</option>
-        <option value="fit">健身</option>
-        <option value="fun">娱乐</option>
-      </select>
+      <label>分类标签（可任选，也可以选无标签）</label>
+      <select id="modalCat"></select>
     </div>
     <button class="btn btn-primary" style="width:100%;" onclick="confirmModalEdit()">保存修改</button>
   </div>
 </div>
 
-<!-- MODAL 4: IMAGE LIGHTBOX -->
+<!-- MODAL 4: EDIT WEEK / MONTH META -->
+<div class="modal-backdrop" id="planMetaModal">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head">
+      <h3 id="planMetaModalTitle">编辑计划信息</h3>
+      <button class="btn btn-sm" onclick="closeBackdrop('planMetaModal')">取消</button>
+    </div>
+    <div id="weekOnlyFields">
+      <div class="modal-field">
+        <label>周标题（如：第 1 周）</label>
+        <input type="text" id="metaWeekTitle" placeholder="第 1 周" />
+      </div>
+      <div class="modal-field">
+        <label>日期范围（如：1/1 - 1/3）</label>
+        <input type="text" id="metaWeekRange" placeholder="1/1 - 1/3" />
+      </div>
+      <div class="modal-field">
+        <label>所属月份</label>
+        <select id="metaWeekMonth"></select>
+      </div>
+    </div>
+    <div class="modal-field">
+      <label id="metaPhaseLabel">阶段 / 本周主题</label>
+      <input type="text" id="metaPhaseText" placeholder="如：基础热身 / 冲刺收尾" />
+    </div>
+    <div class="modal-field">
+      <label>参与标签（可多选，也可以全不选——不是每个标签都必须参加）</label>
+      <div class="tag-check-grid" id="metaTagCheckGrid"></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="confirmPlanMeta()">保存</button>
+  </div>
+</div>
+
+<!-- MODAL 5: EDIT / ADD CS PROJECT TASK -->
+<div class="modal-backdrop" id="csTaskModal">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-head">
+      <h3 id="csTaskModalTitle">编辑项目任务</h3>
+      <button class="btn btn-sm" onclick="closeBackdrop('csTaskModal')">取消</button>
+    </div>
+    <div class="modal-field">
+      <label>所属阶段</label>
+      <select id="csTaskStage"></select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="modal-field">
+        <label>任务编号（如 T14）</label>
+        <input type="text" id="csTaskIdInput" placeholder="T14" />
+      </div>
+      <div class="modal-field">
+        <label>周次（如 W12）</label>
+        <input type="text" id="csTaskWeekInput" placeholder="W12" />
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>任务名称</label>
+      <input type="text" id="csTaskNameInput" placeholder="任务名称" />
+    </div>
+    <div class="modal-field">
+      <label>前置任务编号（英文逗号分隔，可留空，如 T6,T7）</label>
+      <input type="text" id="csTaskPrereqsInput" placeholder="可留空" />
+    </div>
+    <div class="modal-field">
+      <label>备注（可选）</label>
+      <input type="text" id="csTaskNoteInput" placeholder="如：可与 T1 并行" />
+    </div>
+    <div class="modal-field">
+      <label>完成标准</label>
+      <textarea id="csTaskCriteriaInput" rows="2" placeholder="描述任务完成标准..."></textarea>
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="confirmCsTaskModal()">保存任务</button>
+  </div>
+</div>
+
+<!-- MODAL 6: IMAGE LIGHTBOX -->
 <div class="modal-backdrop" id="lightboxModal" onclick="closeBackdrop('lightboxModal')">
   <div class="lightbox">
     <img id="lightboxImg" src="" alt="预览" />
@@ -672,7 +1071,19 @@
 const STORAGE_KEY = 'plan_2027_pro_v3';
 const SYNC_CFG_KEY = 'plan_2027_repo_sync_cfg';
 const SYNC_FILE_PATH = '2027_plan_data.json';
-const CAT_LABELS = { study: '11408', proj: '毕设', fit: '健身', fun: '娱乐' };
+const CURRENT_SCHEMA_VERSION = 4;
+
+const TAG_KEYS = ['study', 'algo', 'csproj', 'chem', 'fit', 'fun'];
+const ALL_CAT_KEYS = ['study', 'algo', 'csproj', 'chem', 'fit', 'fun', 'none'];
+const CAT_LABELS = {
+  study: '11408',
+  algo: '机试',
+  csproj: '计算机项目',
+  chem: '化工毕设',
+  fit: '健身',
+  fun: '娱乐',
+  none: '无标签'
+};
 const WEEKDAY_NAMES = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 
 function uid() {
@@ -683,8 +1094,361 @@ function makeChapters(arr) {
   return arr.map(name => ({ id: uid(), name, done: false }));
 }
 
+function buildTagOptionsHtml(selected = 'study') {
+  return ALL_CAT_KEYS.map(k => `<option value="${k}" ${k === selected ? 'selected' : ''}>${CAT_LABELS[k]}</option>`).join('');
+}
+
+function createDefaultAlgoSubjects() {
+  return [
+    { id: 'sw_ch2', name: '第2章 C/C++快速入门', color: '#0891b2', chapters: makeChapters(['2.1 基本数据类型','2.2 顺序结构','2.3 选择结构','2.4 循环结构','2.5 数组','2.6 函数','2.7 指针','2.8 结构体','2.9 补充(引用/调试)','2.10 黑盒测试']) },
+    { id: 'sw_ch3', name: '第3章 入门模拟', color: '#0284c7', chapters: makeChapters(['3.1 简单模拟','3.2 查找元素','3.3 图形输出','3.4 日期处理','3.5 进制转换','3.6 字符串处理']) },
+    { id: 'sw_ch4', name: '第4章 算法初步', color: '#0ea5e9', chapters: makeChapters(['4.1 排序','4.2 散列(Hash)','4.3 递归','4.4 贪心','4.5 二分','4.6 双指针(Two Pointers)','4.7 其他高效技巧与算法']) },
+    { id: 'sw_ch5', name: '第5章 数学问题', color: '#06b6d4', chapters: makeChapters(['5.1 简单数学','5.2 最大公约数与最小公倍数','5.3 分数的四则运算','5.4 素数','5.5 质因子分解','5.6 大整数运算','5.7 扩展欧几里得算法','5.8 组合数']) },
+    { id: 'sw_ch6', name: '第6章 C++标准模板库(STL)', color: '#14b8a6', chapters: makeChapters(['6.1 vector','6.2 set','6.3 string','6.4 map','6.5 queue','6.6 priority_queue','6.7 stack','6.8 pair','6.9 algorithm常用函数']) },
+    { id: 'sw_ch7', name: '第7章 数据结构专题(1)', color: '#0d9488', chapters: makeChapters(['7.1 栈的应用','7.2 队列的应用','7.3 链表处理']) },
+    { id: 'sw_ch8', name: '第8章 搜索专题', color: '#059669', chapters: makeChapters(['8.1 深度优先搜索(DFS)','8.2 广度优先搜索(BFS)']) },
+    { id: 'sw_ch9', name: '第9章 数据结构专题(2)', color: '#2563eb', chapters: makeChapters(['9.1 树与二叉树','9.2 二叉树的遍历','9.3 树的遍历','9.4 二叉查找树(BST)','9.5 平衡二叉树(AVL)','9.6 并查集','9.7 堆','9.8 哈夫曼树']) },
+    { id: 'sw_ch10', name: '第10章 图算法专题', color: '#4f46e5', chapters: makeChapters(['10.1 图的定义与术语','10.2 图的存储','10.3 图的遍历','10.4 最短路径(Dijkstra/Bellman-Ford/SPFA/Floyd)','10.5 最小生成树(Prim/Kruskal)','10.6 拓扑排序','10.7 关键路径']) },
+    { id: 'sw_ch11', name: '第11章 动态规划专题', color: '#7c3aed', chapters: makeChapters(['11.1 动态规划的递归与递推','11.2 最大连续子序列和','11.3 最长不下降子序列(LIS)','11.4 最长公共子序列(LCS)','11.5 最长回文子串','11.6 DAG最长路','11.7 背包问题(01/完全/多重)','11.8 动态规划规律总结']) },
+    { id: 'sw_ch12', name: '第12章 字符串专题', color: '#9333ea', chapters: makeChapters(['12.1 字符串Hash进阶','12.2 KMP算法']) },
+    { id: 'sw_ch13', name: '第13章 专题扩展', color: '#c026d3', chapters: makeChapters(['13.1 分块思想','13.2 树状数组(BIT)']) }
+  ];
+}
+
+function createDefaultChemSubjects() {
+  return [
+    { id: 'chem_init', name: '开题与文献调研', color: '#e11d48', chapters: makeChapters(['确定课题任务书与指标','中英文文献调研与综述','外文文献翻译','开题报告撰写与开题答辩']) },
+    { id: 'chem_core', name: '工艺计算 / 实验模拟', color: '#f43f5e', chapters: makeChapters(['工艺流程 / 实验方案设计','物料衡算与热量衡算','核心实验或仿真模拟(Aspen等)','工艺图纸绘制(PFD/PID/设备图)与数据处理']) },
+    { id: 'chem_thesis', name: '论文撰写与答辩', color: '#fb7185', chapters: makeChapters(['毕业论文初稿撰写','导师审阅与修改定稿','查重降重与格式规范排版','答辩 PPT 制作与预演']) }
+  ];
+}
+
+function createDefaultCsProject() {
+  function mkSteps(arr) {
+    return arr.map(text => ({ id: uid(), text, done: false }));
+  }
+  return {
+    stages: [
+      {
+        id: 'st1',
+        title: '阶段一：基础热身（第 1–3 周）',
+        tasks: [
+          {
+            id: 'T1', week: 'W1', name: 'Python 手感恢复（词频脚本）', prereqs: [], note: '',
+            steps: mkSteps([
+              '复习列表、字典、函数、类与文件读写基础语法',
+              '不复制代码，独立手写 1 个“读取本地文本统计词频 Top-10”的 Python 脚本'
+            ]),
+            criteria: '脚本可正常运行并输出正确词频。'
+          },
+          {
+            id: 'T2', week: 'W1', name: '双机环境与 Git 同步配置', prereqs: [], note: '可与 T1 并行',
+            steps: mkSteps([
+              '在 MacBook Air 与 Windows（RTX 4060）上配好同一个 Git 仓库',
+              '在 Windows 上配好 Python 3.11 + PyTorch（CUDA 版），运行 torch.cuda.is_available() 确认为 True'
+            ]),
+            criteria: 'Mac 写完代码 git push 后，Windows 能顺利 git pull 并调用 GPU 运行。'
+          },
+          {
+            id: 'T3', week: 'W2', name: '神经网络与语义分割核心概念', prereqs: ['T1'], note: '',
+            steps: mkSteps([
+              '复盘《鱼书》中的前向传播、损失函数、反向传播、卷积与池化（重点看懂张量 Shape 变化，不用手敲全套 NumPy）',
+              '看完李沐「语义分割 / 转置卷积」一节，弄清分类与像素级分割的区别'
+            ]),
+            criteria: '能用自己的话讲清“卷积、池化、转置卷积”各自的作用与输入输出形状变化。'
+          },
+          {
+            id: 'T4', week: 'W3', name: 'PyTorch 独立跑通 CIFAR-10', prereqs: ['T1', 'T2', 'T3'], note: '',
+            steps: mkSteps([
+              '参考小土堆 PyTorch 教程，自己敲完 Dataset → DataLoader → Model → Train Loop → Eval',
+              '在 RTX 4060 上跑通训练，记录每个 epoch 的 Train/Val Loss 与准确率'
+            ]),
+            criteria: '测试集准确率正常上升，保存 1 张 Loss/Acc 曲线图，能看懂常见报错（shape 不匹配、device 不一致）。'
+          }
+        ]
+      },
+      {
+        id: 'st2',
+        title: '阶段二：主项目基线（第 4–6 周）',
+        tasks: [
+          {
+            id: 'T5', week: 'W4', name: 'Oxford-IIIT Pet 数据管道搭建', prereqs: ['T4'], note: '',
+            steps: mkSteps([
+              '使用 torchvision.datasets.OxfordIIITPet 自动下载并加载数据',
+              '统一图像尺寸为 256×256，固定训练/验证/测试集划分与随机种子',
+              '明确三值标签（1=前景、2=背景、3=边界）的映射规则并写入代码注释'
+            ]),
+            criteria: '输出 5 张“原图 + 标签 Mask 叠加可视化图”，肉眼确认无错位、无标反。'
+          },
+          {
+            id: 'T6', week: 'W5', name: '教师基线模型 S0（ResNet34-UNet）', prereqs: ['T5'], note: '',
+            steps: mkSteps([
+              "安装 segmentation_models_pytorch（SMP），一行代码创建 Unet(encoder_name='resnet34')",
+              '使用 CE + Dice Loss + Adam (lr=1e-3) 跑 40–50 epoch（加早停），保存最佳权重'
+            ]),
+            criteria: '记录 S0 的 4 项基线指标：mIoU、Dice、参数量、单张推理时间（ms）。'
+          },
+          {
+            id: 'T7', week: 'W6', name: '轻量化学生模型 S1（MobileNetV2-UNet）', prereqs: ['T6'], note: '',
+            steps: mkSteps([
+              '仅修改 SMP 中的一行编码器配置为 mobilenet_v2',
+              '在完全相同的数据划分、损失函数与训练预算下训练 S1'
+            ]),
+            criteria: '产出一张 S0 vs S1 对照表，量化轻量化省了多少参数/时间、掉了多少 mIoU。'
+          }
+        ]
+      },
+      {
+        id: 'st3',
+        title: '阶段三：蒸馏、小样本、部署与归因（第 7–10 周）',
+        tasks: [
+          {
+            id: 'T8', week: 'W7', name: '逐像素 Logit 知识蒸馏 S2', prereqs: ['T6', 'T7'], note: '',
+            steps: mkSteps([
+              '加载并冻结 T6 训练好的教师模型 S0',
+              '在 S1 训练损失中加入逐像素 KL 散度（T=4, alpha=0.7，核心代码约 10 行）',
+              '训练得到 S2（若有余力，多跑 2 个随机种子记录均值与标准差）'
+            ]),
+            criteria: '更新三组对比表（S0 / S1 / S2），明确蒸馏补回了多少精度。'
+          },
+          {
+            id: 'T9', week: 'W8', name: '20% / 30% 小样本蒸馏对比', prereqs: ['T8'], note: '',
+            steps: mkSteps([
+              '从原训练集中固定随机种子切片抽取 20% 和 30% 数据',
+              '分别用这两份小数据重跑一遍 S1（无蒸馏）与 S2（有蒸馏）'
+            ]),
+            criteria: '画出一张“训练数据比例（20% / 30% / 100%）vs mIoU”折线图。'
+          },
+          {
+            id: 'T10', week: 'W9', name: 'ONNX 导出与 CPU 推理测速 S3', prereqs: ['T8'], note: '若保底跳过蒸馏则只需完成 T7',
+            steps: mkSteps([
+              '用 torch.onnx.export 将 S2（或 S1）导出为 .onnx 文件',
+              '校验 PyTorch 与 ONNX 输出误差在可接受范围内（如 < 1e-4）',
+              '在 CPU 上分别实测 PyTorch 与 onnxruntime 的单张平均推理耗时（ms）'
+            ]),
+            criteria: '补齐完整的四组总对比表（mIoU / Dice / 参数量 / FLOPs / 推理时间）。'
+          },
+          {
+            id: 'T11', week: 'W10', name: '3–5 张典型失败案例归因分析', prereqs: ['T6', 'T7', 'T8'], note: '',
+            steps: mkSteps([
+              '按单图 IoU 从低到高排序，挑出测试集中表现最差的 3–5 张图',
+              '拼出 原图 | 真值 | S0 | S1 | S2 对比图（另附 2 张表现好的图作对照）',
+              '逐张写清失败原因（如毛发与背景同色、局部遮挡、边缘模糊等）'
+            ]),
+            criteria: '形成完整的图文误差分析章节。'
+          }
+        ]
+      },
+      {
+        id: 'st4',
+        title: '阶段四：整理交付与面试准备（第 11–12 周）',
+        tasks: [
+          {
+            id: 'T12', week: 'W11', name: '代码仓库整理 + 技术报告 + 一页说明', prereqs: ['T9', 'T10', 'T11'], note: '',
+            steps: mkSteps([
+              '整理 GitHub 仓库与 README（写清环境、数据、随机种子、运行命令与参考库来源）',
+              '撰写 3 页项目技术报告（动机、实验设计、对比表、小样本图、失败归因、部署实测）',
+              '浓缩出 1 页项目说明（One-Pager）；国内复试顺手整理 6–8 页精简 PPT'
+            ]),
+            criteria: '所有图表数字与代码日志 100% 一致，仓库结构清晰。'
+          },
+          {
+            id: 'T13', week: 'W12', name: '10 道核心面试追问演练', prereqs: ['T12'], note: '',
+            steps: mkSteps([
+              '围绕自己真做过的内容整理 10 个必考问答（损失函数、MobileNetV2 轻量原理、温度 T、小样本结论、失败边界、ONNX 加速等）',
+              '让 AI 扮演教授进行 2 轮模拟追问并修正薄弱回答'
+            ]),
+            criteria: '10 个问题均能脱稿讲清，且对未做的部分能诚实说明边界与后续改进思路。'
+          }
+        ]
+      }
+    ]
+  };
+}
+
+function buildDefault2027Weeks() {
+  const weeks = [];
+  let cur = new Date(2027, 0, 1);
+  const end = new Date(2027, 11, 31);
+  let wNum = 1;
+
+  const presets = {
+    1: { theme: '项目热身启动', activeTags: ['csproj', 'study', 'fit'], tasks: [
+      { text: '计算机项目 T1+T2：Python 词频脚本 & 双机 GPU 环境', cat: 'csproj' },
+      { text: '高数第1章启动 + 英语单词开始背诵', cat: 'study' },
+      { text: '本周力量训练 3 次', cat: 'fit' }
+    ]},
+    2: { theme: '神经网络概念 + 晴问起步', activeTags: ['csproj', 'algo', 'study'], tasks: [
+      { text: '计算机项目 T3：复盘鱼书与语义分割概念', cat: 'csproj' },
+      { text: '晴问算法第2-3章：C++ 语法与入门模拟', cat: 'algo' },
+      { text: '数学一高数推进 + 数据结构线性表', cat: 'study' }
+    ]},
+    3: { theme: 'PyTorch 跑通 + 化工毕设调研', activeTags: ['csproj', 'chem', 'fit'], tasks: [
+      { text: '计算机项目 T4：RTX 4060 独立跑通 CIFAR-10', cat: 'csproj' },
+      { text: '化工毕设：确认课题任务书与开始文献检索', cat: 'chem' },
+      { text: '维持每周 3 练并记录卧推/肩推/体重', cat: 'fit' }
+    ]},
+    4: { theme: '数据管道 + 11408 推进', activeTags: ['csproj', 'study', 'algo'], tasks: [
+      { text: '计算机项目 T5：Oxford-IIIT Pet 数据管道与可视化校验', cat: 'csproj' },
+      { text: '晴问算法第4章：排序 / 散列 / 递归 / 二分', cat: 'algo' },
+      { text: '高数积分章节 + 408 栈与队列', cat: 'study' }
+    ]},
+    5: { theme: '教师基线 S0 + 毕设开题', activeTags: ['csproj', 'chem', 'study'], tasks: [
+      { text: '计算机项目 T6：训练 ResNet34-UNet 基线 S0', cat: 'csproj' },
+      { text: '化工毕设：文献综述与外文翻译推进', cat: 'chem' },
+      { text: '数学一阶段复盘与错题整理', cat: 'study' }
+    ]},
+    6: { theme: '轻量化模型 S1', activeTags: ['csproj', 'study', 'fit'], tasks: [
+      { text: '计算机项目 T7：训练 MobileNetV2-UNet 并产出 S0/S1 对照表', cat: 'csproj' },
+      { text: '408 树与二叉树推进', cat: 'study' },
+      { text: '每周力量训练 + 放松休息', cat: 'fit' }
+    ]},
+    7: { theme: '知识蒸馏 S2 + 机试 STL', activeTags: ['csproj', 'algo', 'chem'], tasks: [
+      { text: '计算机项目 T8：逐像素 Logit 知识蒸馏 S2', cat: 'csproj' },
+      { text: '晴问算法第6章：C++ STL 常用容器刷题', cat: 'algo' },
+      { text: '化工毕设：完成开题报告初稿', cat: 'chem' }
+    ]},
+    8: { theme: '小样本对比实验', activeTags: ['csproj', 'study'], tasks: [
+      { text: '计算机项目 T9：20%/30% 小样本蒸馏对比折线图', cat: 'csproj' },
+      { text: '高数多元微分 + 408 图论基础', cat: 'study' }
+    ]},
+    9: { theme: 'ONNX 导出部署测速', activeTags: ['csproj', 'chem', 'fit'], tasks: [
+      { text: '计算机项目 T10：ONNX 导出误差校验与 CPU 测速', cat: 'csproj' },
+      { text: '化工毕设：确定工艺流程 / 实验方案', cat: 'chem' },
+      { text: '力量训练 3 次 + 阶段体重检查', cat: 'fit' }
+    ]},
+    10: { theme: '失败案例归因分析', activeTags: ['csproj', 'study'], tasks: [
+      { text: '计算机项目 T11：挑出 3-5 张最差样本做图文归因', cat: 'csproj' },
+      { text: '408 数据结构收尾，准备开启计组', cat: 'study' }
+    ]},
+    11: { theme: '项目仓库与技术报告', activeTags: ['csproj', 'chem'], tasks: [
+      { text: '计算机项目 T12：整理仓库、3 页技术报告与 One-Pager', cat: 'csproj' },
+      { text: '化工毕设：物料/热量衡算与模拟数据推进', cat: 'chem' }
+    ]},
+    12: { theme: '12 周项目收官演练', activeTags: ['csproj', 'fun'], tasks: [
+      { text: '计算机项目 T13：10 道核心面试追问模拟演练并封存项目', cat: 'csproj' },
+      { text: '项目阶段收官，安排半天/周末彻底放松', cat: 'fun' }
+    ]}
+  };
+
+  while (cur <= end) {
+    const wd = cur.getDay() === 0 ? 6 : cur.getDay() - 1;
+    const daysToSun = 6 - wd;
+    const weekEnd = new Date(cur);
+    weekEnd.setDate(cur.getDate() + daysToSun);
+    const actualEnd = weekEnd > end ? new Date(end) : weekEnd;
+
+    const mid = new Date((cur.getTime() + actualEnd.getTime()) / 2);
+    const month = mid.getMonth() + 1;
+    const dateRange = `${cur.getMonth() + 1}/${cur.getDate()} - ${actualEnd.getMonth() + 1}/${actualEnd.getDate()}`;
+    const p = presets[wNum];
+
+    let defaultTheme = '';
+    let defaultActiveTags = [];
+    if (p) {
+      defaultTheme = p.theme;
+      defaultActiveTags = [...p.activeTags];
+    } else if (month <= 5) {
+      defaultTheme = '11408 + 化工毕设推进';
+      defaultActiveTags = ['study', 'chem', 'fit'];
+    } else if (month === 6) {
+      defaultTheme = '毕设答辩 + 一轮收官';
+      defaultActiveTags = ['study', 'chem'];
+    } else if (month <= 8) {
+      defaultTheme = '暑假强化 + 机试穿插';
+      defaultActiveTags = ['study', 'algo', 'fit'];
+    } else if (month <= 11) {
+      defaultTheme = '28考研真题与模考冲刺';
+      defaultActiveTags = ['study', 'fit'];
+    } else {
+      defaultTheme = '28考研决战与考后放松';
+      defaultActiveTags = ['study', 'fun'];
+    }
+
+    weeks.push({
+      id: uid(),
+      month,
+      title: `第 ${wNum} 周`,
+      dateRange,
+      theme: defaultTheme,
+      activeTags: defaultActiveTags,
+      tasks: p ? p.tasks.map(t => ({ id: uid(), text: t.text, cat: t.cat, done: false })) : []
+    });
+
+    cur = new Date(actualEnd);
+    cur.setDate(actualEnd.getDate() + 1);
+    wNum++;
+  }
+  return weeks;
+}
+
+function createDefaultMonthlyPlans() {
+  return [
+    { month: 1, phase: '项目与基础启动', activeTags: ['csproj', 'study', 'chem', 'fit'], tasks: [
+      { id: uid(), text: '计算机项目推进 W1–W5（环境、CIFAR-10、数据管道、S0）', cat: 'csproj', done: false },
+      { id: uid(), text: '数学一高数启动 + 408 数据结构起步', cat: 'study', done: false },
+      { id: uid(), text: '化工毕设选题确认与文献调研', cat: 'chem', done: false },
+      { id: uid(), text: '每周 3 练习惯定型', cat: 'fit', done: false }
+    ]},
+    { month: 2, phase: '项目核心实验', activeTags: ['csproj', 'algo', 'study', 'chem'], tasks: [
+      { id: uid(), text: '计算机项目推进 W6–W9（S1、Logit 蒸馏 S2、小样本、ONNX）', cat: 'csproj', done: false },
+      { id: uid(), text: '晴问算法第2–6章打牢 C++ 与 STL 基础', cat: 'algo', done: false },
+      { id: uid(), text: '高数继续推进 + 数据结构主干完成', cat: 'study', done: false },
+      { id: uid(), text: '化工毕设开题报告定稿', cat: 'chem', done: false }
+    ]},
+    { month: 3, phase: '12周项目收官', activeTags: ['csproj', 'study', 'chem', 'fun'], tasks: [
+      { id: uid(), text: '计算机项目完成 W10–W12（失败归因、技术报告、面试演练）并封存', cat: 'csproj', done: false },
+      { id: uid(), text: '408 开启计算机组成原理 + 数学一基础推进', cat: 'study', done: false },
+      { id: uid(), text: '化工毕设工艺计算 / 核心实验启动', cat: 'chem', done: false },
+      { id: uid(), text: '项目封存后短途放松一次', cat: 'fun', done: false }
+    ]},
+    { month: 4, phase: '一轮攻坚 + 毕设主体', activeTags: ['study', 'chem', 'fit'], tasks: [
+      { id: uid(), text: '啃下计组核心章节 + 数学一基础习题', cat: 'study', done: false },
+      { id: uid(), text: '化工毕设核心实验/模拟与绘图完成大半', cat: 'chem', done: false },
+      { id: uid(), text: '保持力量训练与卧推/肩推记录', cat: 'fit', done: false }
+    ]},
+    { month: 5, phase: '毕设论文冲刺', activeTags: ['chem', 'study', 'fun'], tasks: [
+      { id: uid(), text: '完成化工毕设论文初稿、修改与查重', cat: 'chem', done: false },
+      { id: uid(), text: '408 操作系统 + 线代/概率论启动', cat: 'study', done: false },
+      { id: uid(), text: '五一假期适度放空散心', cat: 'fun', done: false }
+    ]},
+    { month: 6, phase: '毕设答辩 + 一轮收官', activeTags: ['chem', 'study'], tasks: [
+      { id: uid(), text: '顺利完成化工毕业设计答辩', cat: 'chem', done: false },
+      { id: uid(), text: '408 计算机网络收尾 + 数学一基础轮收官', cat: 'study', done: false }
+    ]},
+    { month: 7, phase: '暑假全面强化', activeTags: ['study', 'algo', 'fit'], tasks: [
+      { id: uid(), text: '数学一 & 408 全面进入强化轮', cat: 'study', done: false },
+      { id: uid(), text: '晴问算法第7–10章（搜索 / 树 / 图论）穿插保持手感', cat: 'algo', done: false },
+      { id: uid(), text: '坚持每周 3 练稳住精力与睡眠', cat: 'fit', done: false }
+    ]},
+    { month: 8, phase: '强化复盘与回血', activeTags: ['study', 'algo', 'fun'], tasks: [
+      { id: uid(), text: '数一/408 强化错题二刷 + 政治启动', cat: 'study', done: false },
+      { id: uid(), text: '晴问算法第11–12章（动态规划 / 字符串）专题刷题', cat: 'algo', done: false },
+      { id: uid(), text: '8 月中旬安排 2–3 天彻底放风回血', cat: 'fun', done: false }
+    ]},
+    { month: 9, phase: '真题实战启动', activeTags: ['study', 'fit'], tasks: [
+      { id: uid(), text: '9 月下旬按考试时间刷数学一 / 408 历年真题', cat: 'study', done: false },
+      { id: uid(), text: '408 算法大题改为纸上手写代码训练', cat: 'study', done: false },
+      { id: uid(), text: '保持适度运动减压', cat: 'fit', done: false }
+    ]},
+    { month: 10, phase: '真题二刷查漏补缺', activeTags: ['study'], tasks: [
+      { id: uid(), text: '数一/408 真题二刷 + 英语大小作文模板定型', cat: 'study', done: false },
+      { id: uid(), text: '核对 2028 考研网上报名与确认节点', cat: 'study', done: false }
+    ]},
+    { month: 11, phase: '模考冲刺', activeTags: ['study', 'fit'], tasks: [
+      { id: uid(), text: '高质量模拟卷全真模考 + 政治选择题冲刺', cat: 'study', done: false },
+      { id: uid(), text: '调整作息到早睡早起节奏', cat: 'fit', done: false }
+    ]},
+    { month: 12, phase: '28考研决战收官', activeTags: ['study', 'fun'], tasks: [
+      { id: uid(), text: '政治大题背诵 + 保持手感，12 月底走上 2028 考研考场', cat: 'study', done: false },
+      { id: uid(), text: '初试结束彻底放飞跨年旅行，后续再启动复试机试冲刺！', cat: 'fun', done: false }
+    ]}
+  ];
+}
+
 function createDefaultData() {
   return {
+    schemaVersion: CURRENT_SCHEMA_VERSION,
     dailyLogs: {},
     fitnessLogs: [],
     subjects: {
@@ -698,57 +1462,100 @@ function createDefaultData() {
         { id: 'co', name: '计算机组成原理', color: '#a855f7', chapters: makeChapters(['第1章 计算机系统概述','第2章 数据的表示和运算','第3章 存储系统','第4章 指令系统','第5章 中央处理器(CPU)','第6章 总线','第7章 输入输出(I/O)系统']) },
         { id: 'os', name: '操作系统', color: '#ec4899', chapters: makeChapters(['第1章 操作系统概述','第2章 进程与线程','第3章 内存管理','第4章 文件管理','第5章 输入输出(I/O)管理']) },
         { id: 'cn', name: '计算机网络', color: '#f43f5e', chapters: makeChapters(['第1章 计算机网络体系结构','第2章 物理层','第3章 数据链路层','第4章 网络层','第5章 传输层','第6章 应用层']) }
-      ]
+      ],
+      algo: createDefaultAlgoSubjects(),
+      chem: createDefaultChemSubjects()
     },
-    weekFocus: [
-      { id: uid(), text: '数学一：每天雷打不动 3 小时基础+做题', cat: 'study', done: false },
-      { id: uid(), text: '408 专业课 + 力扣高频基础题', cat: 'study', done: false },
-      { id: uid(), text: '推进个人项目 / 毕设实验', cat: 'proj', done: false },
-      { id: uid(), text: '本周 3 次力量训练 + 1 次有氧/球类', cat: 'fit', done: false }
-    ],
-    weeklyRoutine: {
-      0: [{ id: uid(), text: '上午：数学一', cat: 'study' }, { id: uid(), text: '下午：408 + 2道力扣', cat: 'study' }, { id: uid(), text: '晚上：推日力量训练（卧推/肩推）', cat: 'fit' }],
-      1: [{ id: uid(), text: '上午：数学一 + 错题', cat: 'study' }, { id: uid(), text: '下午：毕设/项目实验', cat: 'proj' }, { id: uid(), text: '晚上：英语精读/单词', cat: 'study' }],
-      2: [{ id: uid(), text: '上午：数学一推进', cat: 'study' }, { id: uid(), text: '下午：408 专业课', cat: 'study' }, { id: uid(), text: '晚上：拉日力量训练', cat: 'fit' }],
-      3: [{ id: uid(), text: '上午：数学一推进', cat: 'study' }, { id: uid(), text: '下午：毕设/项目推进', cat: 'proj' }, { id: uid(), text: '晚上：英语 + 放松', cat: 'fun' }],
-      4: [{ id: uid(), text: '上午：数学一复盘', cat: 'study' }, { id: uid(), text: '下午：408 刷题', cat: 'study' }, { id: uid(), text: '晚上：腿日力量训练', cat: 'fit' }],
-      5: [{ id: uid(), text: '上午：数学/408 综合练习', cat: 'study' }, { id: uid(), text: '下午：户外运动', cat: 'fit' }, { id: uid(), text: '晚上：聚餐/放松', cat: 'fun' }],
-      6: [{ id: uid(), text: '上午：本周复盘', cat: 'study' }, { id: uid(), text: '下午：打游戏/彻底放空', cat: 'fun' }]
-    },
-    monthlyPlans: [
-      { month: 1, phase: '筑基启动', tasks: [{ id: uid(), text: '项目核心训练与部署跑通', cat: 'proj', done: false }, { id: uid(), text: '408数据结构 + 力扣基础', cat: 'study', done: false }, { id: uid(), text: '数学一高数启动 + 英语单词', cat: 'study', done: false }, { id: uid(), text: '每周3练习惯定型', cat: 'fit', done: false }] },
-      { month: 2, phase: '项目收尾', tasks: [{ id: uid(), text: '完成项目MVP封存并绑定毕设', cat: 'proj', done: false }, { id: uid(), text: '高数推进 + 数据结构收尾', cat: 'study', done: false }, { id: uid(), text: '记录卧推/肩推/体重曲线', cat: 'fit', done: false }] },
-      { month: 3, phase: '全面入轨', tasks: [{ id: uid(), text: '全面切入11408，开启计组', cat: 'study', done: false }, { id: uid(), text: '敲定毕设完整实验方案', cat: 'proj', done: false }, { id: uid(), text: '月底短途放松', cat: 'fun', done: false }] },
-      { month: 4, phase: '一轮攻坚', tasks: [{ id: uid(), text: '啃下计组 + 数一基础习题', cat: 'study', done: false }, { id: uid(), text: '英语早年真题阅读精读', cat: 'study', done: false }, { id: uid(), text: '每周固定时间推毕设', cat: 'proj', done: false }] },
-      { month: 5, phase: '双线推进', tasks: [{ id: uid(), text: '408操作系统 + 线代/概率启动', cat: 'study', done: false }, { id: uid(), text: '毕设核心实验数据过半', cat: 'proj', done: false }, { id: uid(), text: '5月假期周边散心', cat: 'fun', done: false }] },
-      { month: 6, phase: '一轮收官', tasks: [{ id: uid(), text: '408计网收尾，完成一轮扫盲', cat: 'study', done: false }, { id: uid(), text: '6月底完成数学一全部基础轮', cat: 'study', done: false }] },
-      { month: 7, phase: '暑假强化', tasks: [{ id: uid(), text: '数学一 & 408 全面进入强化轮', cat: 'study', done: false }, { id: uid(), text: '英语近10年真题阅读', cat: 'study', done: false }, { id: uid(), text: '坚持每周3练防失眠', cat: 'fit', done: false }] },
-      { month: 8, phase: '强化回血', tasks: [{ id: uid(), text: '数一/408 错题本 + 政治强化课', cat: 'study', done: false }, { id: uid(), text: '8月底完成毕设初稿框架', cat: 'proj', done: false }, { id: uid(), text: '8月中旬安排3天旅行大放风', cat: 'fun', done: false }] },
-      { month: 9, phase: '真题实战', tasks: [{ id: uid(), text: '9月下旬卡点刷数一/408真题', cat: 'study', done: false }, { id: uid(), text: '408算法改为纸上手写代码', cat: 'study', done: false }] },
-      { month: 10, phase: '查漏补缺', tasks: [{ id: uid(), text: '真题二刷 + 英语大小作文模板', cat: 'study', done: false }, { id: uid(), text: '核对备选升学材料与时间', cat: 'proj', done: false }] },
-      { month: 11, phase: '模考冲刺', tasks: [{ id: uid(), text: '高质量模拟卷 + 政治选择题', cat: 'study', done: false }, { id: uid(), text: '办妥备选报名手续', cat: 'proj', done: false }] },
-      { month: 12, phase: '决战收官', tasks: [{ id: uid(), text: '冲刺背诵 + 保持手感 + 走上考场', cat: 'study', done: false }, { id: uid(), text: '考完彻底放飞跨年旅行！', cat: 'fun', done: false }] }
-    ]
+    csProject: createDefaultCsProject(),
+    weeklyPlans: buildDefault2027Weeks(),
+    monthlyPlans: createDefaultMonthlyPlans()
   };
+}
+
+function mapLegacyCat(cat) {
+  if (!cat) return 'none';
+  if (cat === 'proj') return 'chem';
+  return ALL_CAT_KEYS.includes(cat) ? cat : 'none';
+}
+
+function isUntouchedV3Monthly(plans) {
+  if (!Array.isArray(plans) || plans.length !== 12) return false;
+  const anyDone = plans.some(m => (m.tasks || []).some(t => t.done));
+  if (anyDone) return false;
+  return plans[0]?.phase === '筑基启动' && plans[11]?.phase === '决战收官';
+}
+
+function normalizeState(raw) {
+  const def = createDefaultData();
+  if (!raw || typeof raw !== 'object') return def;
+
+  const isLegacy = !raw.schemaVersion || raw.schemaVersion < CURRENT_SCHEMA_VERSION;
+  const out = { ...def, ...raw, schemaVersion: CURRENT_SCHEMA_VERSION };
+
+  if (!out.dailyLogs || typeof out.dailyLogs !== 'object') out.dailyLogs = {};
+  if (!Array.isArray(out.fitnessLogs)) out.fitnessLogs = [];
+
+  if (!out.subjects || typeof out.subjects !== 'object') out.subjects = {};
+  if (!Array.isArray(out.subjects.math)) out.subjects.math = def.subjects.math;
+  if (!Array.isArray(out.subjects.cs408)) out.subjects.cs408 = def.subjects.cs408;
+  if (!Array.isArray(out.subjects.algo)) out.subjects.algo = def.subjects.algo;
+  if (!Array.isArray(out.subjects.chem)) out.subjects.chem = def.subjects.chem;
+
+  if (!out.csProject || !Array.isArray(out.csProject.stages)) {
+    out.csProject = def.csProject;
+  }
+
+  if (!Array.isArray(out.weeklyPlans)) {
+    out.weeklyPlans = def.weeklyPlans;
+  } else {
+    out.weeklyPlans = out.weeklyPlans.map(w => ({
+      id: w.id || uid(),
+      month: Number(w.month) || 1,
+      title: w.title || '未命名周',
+      dateRange: w.dateRange || '',
+      theme: w.theme || '',
+      activeTags: Array.isArray(w.activeTags) ? w.activeTags.map(mapLegacyCat).filter(c => TAG_KEYS.includes(c)) : [],
+      tasks: Array.isArray(w.tasks) ? w.tasks.map(t => ({ ...t, id: t.id || uid(), cat: mapLegacyCat(t.cat), done: Boolean(t.done) })) : []
+    }));
+  }
+
+  if (!Array.isArray(out.monthlyPlans) || out.monthlyPlans.length === 0) {
+    out.monthlyPlans = def.monthlyPlans;
+  } else if (isLegacy && isUntouchedV3Monthly(out.monthlyPlans)) {
+    out.monthlyPlans = def.monthlyPlans;
+  } else {
+    out.monthlyPlans = out.monthlyPlans.map((m, i) => {
+      const tasks = Array.isArray(m.tasks) ? m.tasks.map(t => ({ ...t, id: t.id || uid(), cat: mapLegacyCat(t.cat), done: Boolean(t.done) })) : [];
+      const derivedTags = [...new Set(tasks.map(t => t.cat).filter(c => TAG_KEYS.includes(c)))];
+      return {
+        month: m.month || (i + 1),
+        phase: m.phase || '',
+        activeTags: Array.isArray(m.activeTags) ? m.activeTags.map(mapLegacyCat).filter(c => TAG_KEYS.includes(c)) : derivedTags,
+        tasks
+      };
+    });
+  }
+
+  return out;
 }
 
 let state = loadData();
 let currentMonth = 0;
 let selectedDate = '2027-01-01';
-let currentDailySub = 'tasks';
 let currentChartMetric = 'bench';
+let currentCsSubTab = 'tasks';
+let currentWeekMonthFilter = 1; // 1..12 or 'all'
+let currentWeekTagFilter = 'all';
+let currentMonthTagFilter = 'all';
 let openSubjects = new Set();
 let modalContext = null;
+let planMetaContext = null;
+let csTaskModalContext = null;
 
 function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (!parsed.subjects) parsed.subjects = createDefaultData().subjects;
-      if (!parsed.fitnessLogs) parsed.fitnessLogs = [];
-      return parsed;
-    }
+    if (raw) return normalizeState(JSON.parse(raw));
   } catch (e) {}
   return createDefaultData();
 }
@@ -773,29 +1580,79 @@ function showToast(msg) {
 
 function closeBackdrop(id) { document.getElementById(id).classList.remove('open'); }
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 /* Main Tabs */
 function switchTab(name, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + name).classList.add('active');
 }
 
-/* Stats */
-function calcGroupPct(list) {
+function jumpToTab(name) {
+  const btn = document.querySelector(`.tab-btn[data-tab="${name}"]`);
+  switchTab(name, btn);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Progress Calculators & Stats */
+function calcGroupStats(list) {
   let tot = 0, done = 0;
-  list.forEach(s => { tot += s.chapters.length; done += s.chapters.filter(c => c.done).length; });
-  return tot ? Math.round((done / tot) * 100) : 0;
+  (list || []).forEach(s => {
+    tot += (s.chapters || []).length;
+    done += (s.chapters || []).filter(c => c.done).length;
+  });
+  return { done, tot, pct: tot ? Math.round((done / tot) * 100) : 0 };
+}
+
+function isCsTaskDone(task) {
+  if (!task.steps || task.steps.length === 0) return Boolean(task.manualDone);
+  return task.steps.every(st => Boolean(st.done));
+}
+
+function calcCsProjectStats() {
+  let totalTasks = 0, doneTasks = 0, totalSteps = 0, doneSteps = 0;
+  const doneMap = {};
+  (state.csProject?.stages || []).forEach(stage => {
+    (stage.tasks || []).forEach(t => {
+      totalTasks++;
+      const d = isCsTaskDone(t);
+      doneMap[t.id] = d;
+      if (d) doneTasks++;
+      (t.steps || []).forEach(st => {
+        totalSteps++;
+        if (st.done) doneSteps++;
+      });
+    });
+  });
+  return {
+    totalTasks,
+    doneTasks,
+    taskPct: totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0,
+    totalSteps,
+    doneSteps,
+    stepPct: totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0,
+    doneMap
+  };
 }
 
 function updateStats() {
   const diff = Math.max(0, Math.ceil((new Date('2027-12-25T08:30:00') - new Date()) / 86400000));
   document.getElementById('statCountdown').textContent = diff + ' 天';
-  document.getElementById('statMathPct').textContent = calcGroupPct(state.subjects.math) + '%';
-  document.getElementById('stat408Pct').textContent = calcGroupPct(state.subjects.cs408) + '%';
+
+  const mathSt = calcGroupStats(state.subjects.math);
+  const cs408St = calcGroupStats(state.subjects.cs408);
+  const algoSt = calcGroupStats(state.subjects.algo);
+  const chemSt = calcGroupStats(state.subjects.chem);
+  const csProjSt = calcCsProjectStats();
+
+  document.getElementById('stat11408Pct').textContent = `${mathSt.pct}% / ${cs408St.pct}%`;
+  document.getElementById('statAlgoPct').textContent = `${algoSt.pct}%`;
+  document.getElementById('statCsProjPct').textContent = `${csProjSt.doneTasks}/${csProjSt.totalTasks}`;
+  document.getElementById('statCsProjSub').textContent = `${csProjSt.taskPct}%（步骤 ${csProjSt.doneSteps}/${csProjSt.totalSteps}）`;
+  document.getElementById('statChemPct').textContent = `${chemSt.pct}%`;
 
   const sorted = [...state.fitnessLogs].sort((a, b) => b.date.localeCompare(a.date));
   const latestW = sorted.find(x => x.weight != null)?.weight;
@@ -803,23 +1660,14 @@ function updateStats() {
   document.getElementById('statFitLatest').textContent = `${latestW ?? '--'}kg / ${latestB ?? '--'}kg`;
 }
 
-/* Calendar & Daily */
+/* Calendar & Diary (No Daily Tasks) */
 function pad(n) { return String(n).padStart(2, '0'); }
 
 function ensureDailyLog(dateStr) {
   if (!state.dailyLogs[dateStr]) {
-    state.dailyLogs[dateStr] = {
-      tasks: [
-        { id: uid(), text: '数学一学习', cat: 'study', done: false },
-        { id: uid(), text: '408 专业课 / 力扣', cat: 'study', done: false },
-        { id: uid(), text: '英语单词 & 阅读', cat: 'study', done: false },
-        { id: uid(), text: '健身 / 运动', cat: 'fit', done: false }
-      ],
-      note: '',
-      photos: []
-    };
+    state.dailyLogs[dateStr] = { note: '', photos: [] };
   }
-  if (!state.dailyLogs[dateStr].photos) state.dailyLogs[dateStr].photos = [];
+  if (!Array.isArray(state.dailyLogs[dateStr].photos)) state.dailyLogs[dateStr].photos = [];
   return state.dailyLogs[dateStr];
 }
 
@@ -830,8 +1678,11 @@ function renderCalendar() {
   const firstDay = new Date(2027, currentMonth, 1).getDay();
   const offset = firstDay === 0 ? 6 : firstDay - 1;
   const days = new Date(2027, currentMonth + 1, 0).getDate();
+  const fitDates = new Set(state.fitnessLogs.map(x => x.date));
 
-  for (let i = 0; i < offset; i++) container.appendChild(Object.assign(document.createElement('div'), { className: 'cal-day empty' }));
+  for (let i = 0; i < offset; i++) {
+    container.appendChild(Object.assign(document.createElement('div'), { className: 'cal-day empty' }));
+  }
 
   for (let d = 1; d <= days; d++) {
     const dateStr = `2027-${pad(currentMonth + 1)}-${pad(d)}`;
@@ -840,21 +1691,17 @@ function renderCalendar() {
     cell.onclick = () => { selectedDate = dateStr; renderCalendar(); renderDailyPanel(); };
 
     const log = state.dailyLogs[dateStr];
-    const doneCats = new Set();
-    let hasDiary = false;
-    if (log) {
-      (log.tasks || []).filter(t => t.done).forEach(t => doneCats.add(t.cat));
-      if ((log.note && log.note.trim()) || (log.photos && log.photos.length > 0)) hasDiary = true;
-    }
-    let dots = '';
-    ['study', 'proj', 'fit', 'fun'].forEach(c => { if (doneCats.has(c)) dots += `<i class="dot dot-${c}"></i>`; });
+    const hasDiary = Boolean(log && ((log.note && log.note.trim()) || (log.photos && log.photos.length > 0)));
+    const hasFit = fitDates.has(dateStr);
 
     cell.innerHTML = `
       <div class="cal-day-top">
         <span class="cal-day-num">${d}</span>
-        ${hasDiary ? '<span class="diary-badge">📝</span>' : ''}
       </div>
-      <div class="cal-dots">${dots}</div>
+      <div class="cal-badges">
+        ${hasDiary ? '<span>📝</span>' : ''}
+        ${hasFit ? '<span>💪</span>' : ''}
+      </div>
     `;
     container.appendChild(cell);
   }
@@ -867,39 +1714,14 @@ function changeMonth(delta) {
   renderDailyPanel();
 }
 
-function switchDailySubTab(tab) {
-  currentDailySub = tab;
-  document.getElementById('subBtnTasks').classList.toggle('active', tab === 'tasks');
-  document.getElementById('subBtnDiary').classList.toggle('active', tab === 'diary');
-  document.getElementById('dailySubTasks').style.display = tab === 'tasks' ? 'block' : 'none';
-  document.getElementById('dailySubDiary').style.display = tab === 'diary' ? 'block' : 'none';
-}
-
 function renderDailyPanel() {
   const dObj = new Date(selectedDate + 'T00:00:00');
   const wdIdx = dObj.getDay() === 0 ? 6 : dObj.getDay() - 1;
   document.getElementById('selectedDateLabel').textContent = `${selectedDate} (${WEEKDAY_NAMES[wdIdx]})`;
 
-  const log = ensureDailyLog(selectedDate);
-  const listEl = document.getElementById('dailyTaskList');
-  listEl.innerHTML = '';
-  log.tasks.forEach(t => {
-    const row = document.createElement('div');
-    row.className = 'task-item' + (t.done ? ' done' : '');
-    row.innerHTML = `
-      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleDailyTask('${t.id}')" />
-      <span class="tag tag-${t.cat}">${CAT_LABELS[t.cat]}</span>
-      <span class="task-text">${escapeHtml(t.text)}</span>
-      <div class="task-actions">
-        <button class="icon-btn" onclick="openEditModal('daily','${t.id}')">改</button>
-        <button class="icon-btn del" onclick="deleteDailyTask('${t.id}')">删</button>
-      </div>
-    `;
-    listEl.appendChild(row);
-  });
-
+  const log = state.dailyLogs[selectedDate] || { note: '', photos: [] };
   document.getElementById('dailyNote').value = log.note || '';
-  renderDailyPhotos(log.photos);
+  renderDailyPhotos(log.photos || []);
 }
 
 function renderDailyPhotos(photos) {
@@ -909,7 +1731,7 @@ function renderDailyPhotos(photos) {
     const card = document.createElement('div');
     card.className = 'photo-card';
     card.innerHTML = `
-      <img src="${src}" onclick="openLightbox('${src}')" />
+      <img src="${src}" onclick="openLightboxByIdx(${idx})" />
       <button class="photo-del" onclick="deleteDailyPhoto(${idx})">×</button>
     `;
     grid.appendChild(card);
@@ -952,49 +1774,78 @@ function deleteDailyPhoto(idx) {
   renderDailyPhotos(log.photos);
 }
 
-function openLightbox(src) {
-  document.getElementById('lightboxImg').src = src;
+function openLightboxByIdx(idx) {
+  const log = state.dailyLogs[selectedDate];
+  if (!log || !log.photos || !log.photos[idx]) return;
+  document.getElementById('lightboxImg').src = log.photos[idx];
   document.getElementById('lightboxModal').classList.add('open');
 }
 
-function toggleDailyTask(id) {
-  const t = ensureDailyLog(selectedDate).tasks.find(x => x.id === id);
-  if (t) t.done = !t.done;
-  saveData(true); renderCalendar(); renderDailyPanel();
-}
-function addDailyTask() {
-  const inp = document.getElementById('newDailyText');
-  if (!inp.value.trim()) return;
-  ensureDailyLog(selectedDate).tasks.push({ id: uid(), text: inp.value.trim(), cat: document.getElementById('newDailyCat').value, done: false });
-  inp.value = ''; saveData(); renderDailyPanel();
-}
-function deleteDailyTask(id) {
-  const log = ensureDailyLog(selectedDate);
-  log.tasks = log.tasks.filter(x => x.id !== id);
-  saveData(); renderCalendar(); renderDailyPanel();
-}
 function saveDailyNote() {
   ensureDailyLog(selectedDate).note = document.getElementById('dailyNote').value;
-  saveData(true); renderCalendar();
-}
-function copyWeeklyToSelectedDate() {
-  const dObj = new Date(selectedDate + 'T00:00:00');
-  const wdIdx = dObj.getDay() === 0 ? 6 : dObj.getDay() - 1;
-  ensureDailyLog(selectedDate).tasks = (state.weeklyRoutine[wdIdx] || []).map(r => ({ id: uid(), text: r.text, cat: r.cat, done: false }));
-  saveData(); renderCalendar(); renderDailyPanel();
-  showToast(`已导入${WEEKDAY_NAMES[wdIdx]}计划`);
+  saveData(true);
+  renderCalendar();
 }
 
-/* Progress View (Math & 408) */
+/* Progress Overview */
 function renderProgress() {
-  renderSubjectGroup('math', 'mathProgGrid');
-  renderSubjectGroup('cs408', 'cs408ProgGrid');
+  renderCsProjectSummaryCards();
+  renderSubjectGroup('chem', 'chemProgGrid', 'progChemPill');
+  renderSubjectGroup('algo', 'algoProgGrid', 'progAlgoPill');
+  renderSubjectGroup('math', 'mathProgGrid', 'progMathPill');
+  renderSubjectGroup('cs408', 'cs408ProgGrid', 'prog408Pill');
 }
 
-function renderSubjectGroup(groupKey, containerId) {
+function renderCsProjectSummaryCards() {
+  const stats = calcCsProjectStats();
+  document.getElementById('progCsProjPill').textContent = `${stats.doneTasks} / ${stats.totalTasks} 任务 (${stats.taskPct}%)`;
+  const wrap = document.getElementById('csProjSummaryGrid');
+  wrap.innerHTML = '';
+
+  (state.csProject?.stages || []).forEach(stage => {
+    const tot = stage.tasks.length;
+    const done = stage.tasks.filter(isCsTaskDone).length;
+    const pct = tot ? Math.round((done / tot) * 100) : 0;
+    const key = 'csstage_' + stage.id;
+    const isOpen = openSubjects.has(key);
+
+    const card = document.createElement('div');
+    card.className = 'subject-card';
+    const itemsHtml = stage.tasks.map(t => {
+      const tDone = isCsTaskDone(t);
+      const sDone = (t.steps || []).filter(s => s.done).length;
+      const sTot = (t.steps || []).length;
+      return `
+        <div class="task-item ${tDone ? 'done' : ''}" style="padding:6px 9px;">
+          <span class="cs-task-id">${escapeHtml(t.id)}</span>
+          <span class="task-text">${escapeHtml(t.name)} <span style="font-size:11.5px;color:var(--muted);">(${sDone}/${sTot}步)</span></span>
+          <button class="icon-btn" onclick="jumpToTab('csproject')">详情</button>
+        </div>
+      `;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="subject-head" onclick="toggleSubjectOpen('${key}')">
+        <h3>${escapeHtml(stage.title)} <span style="font-size:12px;color:var(--muted);font-weight:400;">(${done}/${tot}项)</span></h3>
+        <span class="subject-pct" style="color:var(--csproj)">${pct}% ${isOpen ? '▾' : '▸'}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--csproj);"></div></div>
+      <div class="chapters-wrap ${isOpen ? 'open' : ''}">
+        <div class="task-list" style="margin-bottom:0;">${itemsHtml}</div>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function renderSubjectGroup(groupKey, containerId, pillId) {
+  const st = calcGroupStats(state.subjects[groupKey]);
+  const pillEl = document.getElementById(pillId);
+  if (pillEl) pillEl.textContent = `总进度 ${st.pct}% (${st.done}/${st.tot})`;
+
   const wrap = document.getElementById(containerId);
   wrap.innerHTML = '';
-  state.subjects[groupKey].forEach((subj, sIdx) => {
+  (state.subjects[groupKey] || []).forEach((subj, sIdx) => {
     const done = subj.chapters.filter(c => c.done).length;
     const total = subj.chapters.length;
     const pct = total ? Math.round((done / total) * 100) : 0;
@@ -1006,20 +1857,23 @@ function renderSubjectGroup(groupKey, containerId) {
       <div class="task-item ${ch.done ? 'done' : ''}" style="padding:6px 9px;">
         <input type="checkbox" ${ch.done ? 'checked' : ''} onchange="toggleChapter('${groupKey}', ${sIdx}, '${ch.id}')" />
         <span class="task-text">${escapeHtml(ch.name)}</span>
-        <button class="icon-btn del" onclick="deleteChapter('${groupKey}', ${sIdx}, '${ch.id}')">删</button>
+        <div class="task-actions">
+          <button class="icon-btn" onclick="openEditModal('chapter','${ch.id}','${groupKey}',${sIdx})">改</button>
+          <button class="icon-btn del" onclick="deleteChapter('${groupKey}', ${sIdx}, '${ch.id}')">删</button>
+        </div>
       </div>
     `).join('');
 
     card.innerHTML = `
       <div class="subject-head" onclick="toggleSubjectOpen('${subj.id}')">
-        <h3>${escapeHtml(subj.name)} <span style="font-size:12px;color:var(--muted);font-weight:400;">(${done}/${total}章)</span></h3>
+        <h3>${escapeHtml(subj.name)} <span style="font-size:12px;color:var(--muted);font-weight:400;">(${done}/${total})</span></h3>
         <span class="subject-pct" style="color:${subj.color}">${pct}% ${isOpen ? '▾' : '▸'}</span>
       </div>
       <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${subj.color};"></div></div>
       <div class="chapters-wrap ${isOpen ? 'open' : ''}">
         <div class="task-list">${chHtml}</div>
         <div class="add-row">
-          <input type="text" id="chIn-${subj.id}" placeholder="新增章节..." />
+          <input type="text" id="chIn-${subj.id}" placeholder="新增章节 / 节点..." />
           <button class="btn btn-sm btn-primary" onclick="addChapter('${groupKey}', ${sIdx}, '${subj.id}')">+</button>
         </div>
       </div>
@@ -1039,7 +1893,7 @@ function toggleChapter(groupKey, sIdx, chId) {
 }
 function addChapter(groupKey, sIdx, subjId) {
   const inp = document.getElementById('chIn-' + subjId);
-  if (!inp.value.trim()) return;
+  if (!inp || !inp.value.trim()) return;
   state.subjects[groupKey][sIdx].chapters.push({ id: uid(), name: inp.value.trim(), done: false });
   inp.value = ''; saveData(); renderProgress();
 }
@@ -1048,9 +1902,573 @@ function deleteChapter(groupKey, sIdx, chId) {
   saveData(); renderProgress();
 }
 
+/* 12-Week CS Project Full View */
+function switchCsSubTab(tab) {
+  currentCsSubTab = tab;
+  document.getElementById('csSubBtnTasks').classList.toggle('active', tab === 'tasks');
+  document.getElementById('csSubBtnEval').classList.toggle('active', tab === 'eval');
+  document.getElementById('csSubTasks').style.display = tab === 'tasks' ? 'block' : 'none';
+  document.getElementById('csSubEval').style.display = tab === 'eval' ? 'block' : 'none';
+}
+
+function renderCsProject() {
+  const stats = calcCsProjectStats();
+  document.getElementById('csHeroProgressText').textContent =
+    `${stats.doneTasks} / ${stats.totalTasks} 任务已完成 (${stats.taskPct}%) · 步骤 ${stats.doneSteps}/${stats.totalSteps}`;
+  document.getElementById('csHeroProgressFill').style.width = `${stats.taskPct}%`;
+
+  const root = document.getElementById('csSubTasks');
+  root.innerHTML = '';
+
+  (state.csProject?.stages || []).forEach((stage, stIdx) => {
+    const h = document.createElement('div');
+    h.className = 'cs-stage-title';
+    const stDone = stage.tasks.filter(isCsTaskDone).length;
+    h.innerHTML = `<span>${escapeHtml(stage.title)}</span><span style="font-size:12px;color:var(--muted);font-weight:500;">${stDone}/${stage.tasks.length}</span>`;
+    root.appendChild(h);
+
+    stage.tasks.forEach((task, tIdx) => {
+      const done = stats.doneMap[task.id];
+      const prereqs = task.prereqs || [];
+      const prereqsMet = prereqs.every(pid => stats.doneMap[pid]);
+
+      const card = document.createElement('div');
+      card.className = 'cs-task-card' + (done ? ' completed' : (!prereqsMet ? ' locked' : ''));
+
+      let statusHtml = '';
+      if (done) statusHtml = '<span class="status-badge status-done">已完成</span>';
+      else if (prereqsMet) statusHtml = '<span class="status-badge status-ready">可开始</span>';
+      else statusHtml = '<span class="status-badge status-locked">等待前置</span>';
+
+      let prereqHtml = '';
+      if (prereqs.length === 0) {
+        prereqHtml = '<span>前置任务：</span><span class="prereq-chip met">无</span>';
+      } else {
+        const chips = prereqs.map(pid => {
+          const met = stats.doneMap[pid];
+          return `<span class="prereq-chip ${met ? 'met' : ''}">${met ? '✓ ' : ''}${escapeHtml(pid)}</span>`;
+        }).join('');
+        prereqHtml = `<span>前置任务：</span>${chips}`;
+      }
+      if (task.note) {
+        prereqHtml += `<span style="margin-left:4px;font-size:12px;">（${escapeHtml(task.note)}）</span>`;
+      }
+
+      const stepsHtml = (task.steps || []).map((st, sIdx) => `
+        <li class="cs-step-row ${st.done ? 'done' : ''}">
+          <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleCsStep(${stIdx}, ${tIdx}, ${sIdx})" />
+          <span class="cs-step-text">${escapeHtml(st.text)}</span>
+          <div class="task-actions">
+            <button class="icon-btn" onclick="openEditModal('csStep','${st.id}',${stIdx},${tIdx})">改</button>
+            <button class="icon-btn del" onclick="deleteCsStep(${stIdx}, ${tIdx}, ${sIdx})">删</button>
+          </div>
+        </li>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="cs-task-top">
+          <div class="cs-task-title-wrap">
+            <span class="cs-task-id">${escapeHtml(task.id)}</span>
+            <h3 class="cs-task-name">${escapeHtml(task.name)}</h3>
+          </div>
+          <div class="cs-badges">
+            <span class="week-badge">${escapeHtml(task.week)}</span>
+            ${statusHtml}
+            <button class="icon-btn" onclick="openCsTaskModal(${stIdx}, ${tIdx})">改</button>
+            <button class="icon-btn del" onclick="deleteCsTask(${stIdx}, ${tIdx})">删</button>
+          </div>
+        </div>
+        <div class="prereq-line">${prereqHtml}</div>
+        <ul class="cs-steps">${stepsHtml}</ul>
+        ${task.criteria ? `<div class="criteria"><strong>完成标准：</strong>${escapeHtml(task.criteria)}</div>` : ''}
+        <div class="add-row">
+          <input type="text" id="csStepIn-${stIdx}-${tIdx}" placeholder="新增子步骤..." />
+          <button class="btn btn-sm btn-primary" onclick="addCsStep(${stIdx}, ${tIdx})">+ 步骤</button>
+        </div>
+      `;
+      root.appendChild(card);
+    });
+  });
+}
+
+function toggleCsStep(stIdx, tIdx, sIdx) {
+  const step = state.csProject.stages[stIdx].tasks[tIdx].steps[sIdx];
+  if (step) step.done = !step.done;
+  saveData(true);
+  renderCsProject();
+  renderProgress();
+}
+
+function addCsStep(stIdx, tIdx) {
+  const inp = document.getElementById(`csStepIn-${stIdx}-${tIdx}`);
+  if (!inp || !inp.value.trim()) return;
+  state.csProject.stages[stIdx].tasks[tIdx].steps.push({ id: uid(), text: inp.value.trim(), done: false });
+  inp.value = '';
+  saveData();
+  renderCsProject();
+  renderProgress();
+}
+
+function deleteCsStep(stIdx, tIdx, sIdx) {
+  state.csProject.stages[stIdx].tasks[tIdx].steps.splice(sIdx, 1);
+  saveData();
+  renderCsProject();
+  renderProgress();
+}
+
+function deleteCsTask(stIdx, tIdx) {
+  if (!confirm('确定删除这项任务吗？')) return;
+  state.csProject.stages[stIdx].tasks.splice(tIdx, 1);
+  saveData();
+  renderCsProject();
+  renderProgress();
+}
+
+function resetCsProjectChecks() {
+  if (!confirm('确定要清空 12 周计算机项目的所有勾选记录吗？')) return;
+  state.csProject.stages.forEach(stage => {
+    stage.tasks.forEach(t => {
+      t.manualDone = false;
+      (t.steps || []).forEach(s => { s.done = false; });
+    });
+  });
+  saveData();
+  renderCsProject();
+  renderProgress();
+  showToast('已重置项目勾选');
+}
+
+function openCsTaskModal(stIdx = null, tIdx = null) {
+  const stageSel = document.getElementById('csTaskStage');
+  stageSel.innerHTML = state.csProject.stages.map((s, i) => `<option value="${i}">${escapeHtml(s.title)}</option>`).join('');
+
+  if (stIdx !== null && tIdx !== null) {
+    const task = state.csProject.stages[stIdx].tasks[tIdx];
+    csTaskModalContext = { stIdx, tIdx };
+    document.getElementById('csTaskModalTitle').textContent = '编辑项目任务';
+    stageSel.value = String(stIdx);
+    document.getElementById('csTaskIdInput').value = task.id || '';
+    document.getElementById('csTaskWeekInput').value = task.week || '';
+    document.getElementById('csTaskNameInput').value = task.name || '';
+    document.getElementById('csTaskPrereqsInput').value = (task.prereqs || []).join(', ');
+    document.getElementById('csTaskNoteInput').value = task.note || '';
+    document.getElementById('csTaskCriteriaInput').value = task.criteria || '';
+  } else {
+    csTaskModalContext = null;
+    document.getElementById('csTaskModalTitle').textContent = '新增项目任务';
+    stageSel.value = '0';
+    document.getElementById('csTaskIdInput').value = 'T' + (calcCsProjectStats().totalTasks + 1);
+    document.getElementById('csTaskWeekInput').value = 'W12';
+    document.getElementById('csTaskNameInput').value = '';
+    document.getElementById('csTaskPrereqsInput').value = '';
+    document.getElementById('csTaskNoteInput').value = '';
+    document.getElementById('csTaskCriteriaInput').value = '';
+  }
+  document.getElementById('csTaskModal').classList.add('open');
+}
+
+function confirmCsTaskModal() {
+  const targetStageIdx = Number(document.getElementById('csTaskStage').value) || 0;
+  const id = document.getElementById('csTaskIdInput').value.trim() || ('T' + (calcCsProjectStats().totalTasks + 1));
+  const week = document.getElementById('csTaskWeekInput').value.trim() || '自定义';
+  const name = document.getElementById('csTaskNameInput').value.trim();
+  if (!name) { showToast('请填写任务名称'); return; }
+  const prereqs = document.getElementById('csTaskPrereqsInput').value.split(/[,，\s]+/).map(s => s.trim()).filter(Boolean);
+  const note = document.getElementById('csTaskNoteInput').value.trim();
+  const criteria = document.getElementById('csTaskCriteriaInput').value.trim();
+
+  if (csTaskModalContext) {
+    const { stIdx, tIdx } = csTaskModalContext;
+    const existing = state.csProject.stages[stIdx].tasks[tIdx];
+    existing.id = id;
+    existing.week = week;
+    existing.name = name;
+    existing.prereqs = prereqs;
+    existing.note = note;
+    existing.criteria = criteria;
+    if (stIdx !== targetStageIdx) {
+      state.csProject.stages[stIdx].tasks.splice(tIdx, 1);
+      state.csProject.stages[targetStageIdx].tasks.push(existing);
+    }
+  } else {
+    state.csProject.stages[targetStageIdx].tasks.push({
+      id, week, name, prereqs, note, criteria,
+      steps: [{ id: uid(), text: '完成该任务核心内容', done: false }]
+    });
+  }
+  saveData();
+  renderCsProject();
+  renderProgress();
+  closeBackdrop('csTaskModal');
+}
+
+/* Weekly Plans (Editable by Week, Optional Participating Tags) */
+function renderWeekly() {
+  const mFilterEl = document.getElementById('weekMonthFilter');
+  let mHtml = `<button class="pill-btn ${currentWeekMonthFilter === 'all' ? 'active' : ''}" onclick="setWeekMonthFilter('all')">全年</button>`;
+  for (let m = 1; m <= 12; m++) {
+    mHtml += `<button class="pill-btn ${currentWeekMonthFilter === m ? 'active' : ''}" onclick="setWeekMonthFilter(${m})">${m}月</button>`;
+  }
+  mFilterEl.innerHTML = mHtml;
+
+  const tFilterEl = document.getElementById('weekTagFilter');
+  let tHtml = `<button class="pill-btn ${currentWeekTagFilter === 'all' ? 'active' : ''}" onclick="setWeekTagFilter('all')">全部标签</button>`;
+  TAG_KEYS.forEach(k => {
+    tHtml += `<button class="pill-btn ${currentWeekTagFilter === k ? 'active' : ''}" onclick="setWeekTagFilter('${k}')">${CAT_LABELS[k]}</button>`;
+  });
+  tFilterEl.innerHTML = tHtml;
+
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = '';
+
+  const filtered = state.weeklyPlans.filter(w => {
+    if (currentWeekMonthFilter !== 'all' && w.month !== currentWeekMonthFilter) return false;
+    if (currentWeekTagFilter !== 'all') {
+      const inActive = (w.activeTags || []).includes(currentWeekTagFilter);
+      const inTasks = (w.tasks || []).some(t => t.cat === currentWeekTagFilter);
+      if (!inActive && !inTasks) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-hint" style="grid-column:1/-1;">当前筛选条件下暂无周计划，可以切换筛选或点击右上角「+ 新增周计划」</div>';
+    return;
+  }
+
+  filtered.forEach(w => {
+    const done = w.tasks.filter(t => t.done).length;
+    const defaultAddCat = (w.activeTags && w.activeTags[0]) || 'study';
+    const visibleTasks = currentWeekTagFilter === 'all'
+      ? w.tasks
+      : w.tasks.filter(t => t.cat === currentWeekTagFilter);
+
+    const activeBadges = (w.activeTags && w.activeTags.length)
+      ? w.activeTags.map(c => `<span class="tag tag-${c}">${CAT_LABELS[c]}</span>`).join('')
+      : '<span style="font-size:11.5px;color:var(--muted);">未限定标签（自由安排）</span>';
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="section-title">
+        <span>${escapeHtml(w.title)} <span style="font-size:12px;color:var(--muted);font-weight:500;">${escapeHtml(w.dateRange)}</span></span>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span class="phase-pill">${escapeHtml(w.theme || (w.month + '月'))} · ${done}/${w.tasks.length}</span>
+          <button class="icon-btn" onclick="openWeekMetaModal('${w.id}')">改周</button>
+          <button class="icon-btn del" onclick="deleteWeekPlan('${w.id}')">删</button>
+        </div>
+      </div>
+      <div class="card-meta-tags">
+        <span style="font-size:11.5px;color:var(--muted);">参与：</span>
+        ${activeBadges}
+      </div>
+      <div class="task-list">
+        ${visibleTasks.length ? visibleTasks.map(t => `
+          <div class="task-item ${t.done ? 'done' : ''}">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleWeekTask('${w.id}','${t.id}')" />
+            ${t.cat && t.cat !== 'none' ? `<span class="tag tag-${t.cat}">${CAT_LABELS[t.cat]}</span>` : ''}
+            <span class="task-text">${escapeHtml(t.text)}</span>
+            <div class="task-actions">
+              <button class="icon-btn" onclick="openEditModal('weekTask','${t.id}','${w.id}')">改</button>
+              <button class="icon-btn del" onclick="deleteWeekTask('${w.id}','${t.id}')">删</button>
+            </div>
+          </div>
+        `).join('') : '<div class="empty-hint">本周暂无具体任务，随时在下方添加</div>'}
+      </div>
+      <div class="add-row">
+        <input type="text" id="wkIn-${w.id}" placeholder="新增本周任务..." />
+        <select id="wkCat-${w.id}">${buildTagOptionsHtml(defaultAddCat)}</select>
+        <button class="btn btn-sm btn-primary" onclick="addWeekTask('${w.id}')">+</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function setWeekMonthFilter(val) { currentWeekMonthFilter = val; renderWeekly(); }
+function setWeekTagFilter(val) { currentWeekTagFilter = val; renderWeekly(); }
+
+function toggleWeekTask(wId, tId) {
+  const w = state.weeklyPlans.find(x => x.id === wId);
+  const t = w && w.tasks.find(x => x.id === tId);
+  if (t) t.done = !t.done;
+  saveData(true); renderWeekly();
+}
+function addWeekTask(wId) {
+  const w = state.weeklyPlans.find(x => x.id === wId);
+  const inp = document.getElementById('wkIn-' + wId);
+  const sel = document.getElementById('wkCat-' + wId);
+  if (!w || !inp || !inp.value.trim()) return;
+  const cat = sel.value;
+  w.tasks.push({ id: uid(), text: inp.value.trim(), cat, done: false });
+  if (TAG_KEYS.includes(cat) && !w.activeTags.includes(cat)) w.activeTags.push(cat);
+  inp.value = '';
+  saveData(); renderWeekly();
+}
+function deleteWeekTask(wId, tId) {
+  const w = state.weeklyPlans.find(x => x.id === wId);
+  if (!w) return;
+  w.tasks = w.tasks.filter(x => x.id !== tId);
+  saveData(); renderWeekly();
+}
+function deleteWeekPlan(wId) {
+  if (!confirm('确定删除这一周的计划卡片吗？')) return;
+  state.weeklyPlans = state.weeklyPlans.filter(x => x.id !== wId);
+  saveData(); renderWeekly();
+}
+
+/* Monthly Plans (Editable Phase + Optional Participating Tags) */
+function renderMonthly() {
+  const tFilterEl = document.getElementById('monthTagFilter');
+  let tHtml = `<button class="pill-btn ${currentMonthTagFilter === 'all' ? 'active' : ''}" onclick="setMonthTagFilter('all')">全部标签</button>`;
+  TAG_KEYS.forEach(k => {
+    tHtml += `<button class="pill-btn ${currentMonthTagFilter === k ? 'active' : ''}" onclick="setMonthTagFilter('${k}')">${CAT_LABELS[k]}</button>`;
+  });
+  tFilterEl.innerHTML = tHtml;
+
+  const grid = document.getElementById('monthGrid');
+  grid.innerHTML = '';
+
+  state.monthlyPlans.forEach((m, mIdx) => {
+    if (currentMonthTagFilter !== 'all') {
+      const inActive = (m.activeTags || []).includes(currentMonthTagFilter);
+      const inTasks = (m.tasks || []).some(t => t.cat === currentMonthTagFilter);
+      if (!inActive && !inTasks) return;
+    }
+
+    const done = m.tasks.filter(t => t.done).length;
+    const defaultAddCat = (m.activeTags && m.activeTags[0]) || 'study';
+    const visibleTasks = currentMonthTagFilter === 'all'
+      ? m.tasks
+      : m.tasks.filter(t => t.cat === currentMonthTagFilter);
+
+    const activeBadges = (m.activeTags && m.activeTags.length)
+      ? m.activeTags.map(c => `<span class="tag tag-${c}">${CAT_LABELS[c]}</span>`).join('')
+      : '<span style="font-size:11.5px;color:var(--muted);">未限定标签（自由安排）</span>';
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="section-title">
+        <span>2027年 ${m.month}月</span>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span class="phase-pill">${escapeHtml(m.phase || '自定义阶段')} · ${done}/${m.tasks.length}</span>
+          <button class="icon-btn" onclick="openMonthMetaModal(${mIdx})">改月</button>
+        </div>
+      </div>
+      <div class="card-meta-tags">
+        <span style="font-size:11.5px;color:var(--muted);">参与：</span>
+        ${activeBadges}
+      </div>
+      <div class="task-list">
+        ${visibleTasks.length ? visibleTasks.map(t => `
+          <div class="task-item ${t.done ? 'done' : ''}">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleMonthlyTask(${mIdx},'${t.id}')" />
+            ${t.cat && t.cat !== 'none' ? `<span class="tag tag-${t.cat}">${CAT_LABELS[t.cat]}</span>` : ''}
+            <span class="task-text">${escapeHtml(t.text)}</span>
+            <div class="task-actions">
+              <button class="icon-btn" onclick="openEditModal('monthly','${t.id}',${mIdx})">改</button>
+              <button class="icon-btn del" onclick="deleteMonthlyTask(${mIdx},'${t.id}')">删</button>
+            </div>
+          </div>
+        `).join('') : '<div class="empty-hint">本月暂无目标，可自由添加</div>'}
+      </div>
+      <div class="add-row">
+        <input type="text" id="mIn-${mIdx}" placeholder="新增月度目标..." />
+        <select id="mCat-${mIdx}">${buildTagOptionsHtml(defaultAddCat)}</select>
+        <button class="btn btn-sm btn-primary" onclick="addMonthlyTask(${mIdx})">+</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function setMonthTagFilter(val) { currentMonthTagFilter = val; renderMonthly(); }
+
+function toggleMonthlyTask(mIdx, id) {
+  const t = state.monthlyPlans[mIdx].tasks.find(x => x.id === id);
+  if (t) t.done = !t.done;
+  saveData(true); renderMonthly();
+}
+function addMonthlyTask(mIdx) {
+  const inp = document.getElementById('mIn-' + mIdx);
+  const sel = document.getElementById('mCat-' + mIdx);
+  if (!inp || !inp.value.trim()) return;
+  const cat = sel.value;
+  state.monthlyPlans[mIdx].tasks.push({ id: uid(), text: inp.value.trim(), cat, done: false });
+  if (TAG_KEYS.includes(cat) && !state.monthlyPlans[mIdx].activeTags.includes(cat)) {
+    state.monthlyPlans[mIdx].activeTags.push(cat);
+  }
+  inp.value = ''; saveData(); renderMonthly();
+}
+function deleteMonthlyTask(mIdx, id) {
+  state.monthlyPlans[mIdx].tasks = state.monthlyPlans[mIdx].tasks.filter(x => x.id !== id);
+  saveData(); renderMonthly();
+}
+
+/* Week / Month Meta Modal */
+function renderMetaTagCheckboxes(selectedArr) {
+  const set = new Set(selectedArr || []);
+  document.getElementById('metaTagCheckGrid').innerHTML = TAG_KEYS.map(k => `
+    <label class="tag-check-item">
+      <input type="checkbox" value="${k}" ${set.has(k) ? 'checked' : ''} />
+      <span class="tag tag-${k}">${CAT_LABELS[k]}</span>
+    </label>
+  `).join('');
+}
+
+function openWeekMetaModal(wId) {
+  const mSel = document.getElementById('metaWeekMonth');
+  mSel.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">2027年 ${i + 1}月</option>`).join('');
+  document.getElementById('weekOnlyFields').style.display = 'block';
+  document.getElementById('metaPhaseLabel').textContent = '本周主题（可选）';
+
+  if (wId) {
+    const w = state.weeklyPlans.find(x => x.id === wId);
+    if (!w) return;
+    planMetaContext = { type: 'week', wId };
+    document.getElementById('planMetaModalTitle').textContent = '编辑周计划';
+    document.getElementById('metaWeekTitle').value = w.title;
+    document.getElementById('metaWeekRange').value = w.dateRange;
+    mSel.value = String(w.month);
+    document.getElementById('metaPhaseText').value = w.theme || '';
+    renderMetaTagCheckboxes(w.activeTags);
+  } else {
+    planMetaContext = { type: 'week', wId: null };
+    document.getElementById('planMetaModalTitle').textContent = '新增周计划';
+    const defMonth = currentWeekMonthFilter === 'all' ? 1 : currentWeekMonthFilter;
+    document.getElementById('metaWeekTitle').value = `第 ${state.weeklyPlans.length + 1} 周`;
+    document.getElementById('metaWeekRange').value = '';
+    mSel.value = String(defMonth);
+    document.getElementById('metaPhaseText').value = '';
+    renderMetaTagCheckboxes([]);
+  }
+  document.getElementById('planMetaModal').classList.add('open');
+}
+
+function openMonthMetaModal(mIdx) {
+  const m = state.monthlyPlans[mIdx];
+  if (!m) return;
+  planMetaContext = { type: 'month', mIdx };
+  document.getElementById('weekOnlyFields').style.display = 'none';
+  document.getElementById('planMetaModalTitle').textContent = `编辑 2027年 ${m.month}月 规划`;
+  document.getElementById('metaPhaseLabel').textContent = '阶段名称';
+  document.getElementById('metaPhaseText').value = m.phase || '';
+  renderMetaTagCheckboxes(m.activeTags);
+  document.getElementById('planMetaModal').classList.add('open');
+}
+
+function confirmPlanMeta() {
+  if (!planMetaContext) return;
+  const checkedTags = Array.from(document.querySelectorAll('#metaTagCheckGrid input:checked')).map(el => el.value);
+  const phaseText = document.getElementById('metaPhaseText').value.trim();
+
+  if (planMetaContext.type === 'week') {
+    const title = document.getElementById('metaWeekTitle').value.trim() || '自定义周';
+    const dateRange = document.getElementById('metaWeekRange').value.trim();
+    const month = Number(document.getElementById('metaWeekMonth').value) || 1;
+    if (planMetaContext.wId) {
+      const w = state.weeklyPlans.find(x => x.id === planMetaContext.wId);
+      if (w) {
+        w.title = title;
+        w.dateRange = dateRange;
+        w.month = month;
+        w.theme = phaseText;
+        w.activeTags = checkedTags;
+      }
+    } else {
+      state.weeklyPlans.push({
+        id: uid(), month, title, dateRange, theme: phaseText, activeTags: checkedTags, tasks: []
+      });
+      if (currentWeekMonthFilter !== 'all') currentWeekMonthFilter = month;
+    }
+    saveData();
+    renderWeekly();
+  } else if (planMetaContext.type === 'month') {
+    const m = state.monthlyPlans[planMetaContext.mIdx];
+    if (m) {
+      m.phase = phaseText;
+      m.activeTags = checkedTags;
+      saveData();
+      renderMonthly();
+    }
+  }
+  closeBackdrop('planMetaModal');
+}
+
+/* Edit Task / Chapter Modal */
+function openEditModal(scope, id, extraA, extraB) {
+  const catSel = document.getElementById('modalCat');
+  const catWrap = document.getElementById('modalCatWrap');
+  let targetText = '';
+  let targetCat = 'none';
+  let showCat = true;
+
+  if (scope === 'weekTask') {
+    const w = state.weeklyPlans.find(x => x.id === extraA);
+    const t = w && w.tasks.find(x => x.id === id);
+    if (!t) return;
+    targetText = t.text; targetCat = t.cat || 'none';
+  } else if (scope === 'monthly') {
+    const t = state.monthlyPlans[extraA]?.tasks.find(x => x.id === id);
+    if (!t) return;
+    targetText = t.text; targetCat = t.cat || 'none';
+  } else if (scope === 'chapter') {
+    const ch = state.subjects[extraA]?.[extraB]?.chapters.find(c => c.id === id);
+    if (!ch) return;
+    targetText = ch.name; showCat = false;
+  } else if (scope === 'csStep') {
+    const st = state.csProject.stages[extraA]?.tasks[extraB]?.steps.find(s => s.id === id);
+    if (!st) return;
+    targetText = st.text; showCat = false;
+  }
+
+  modalContext = { scope, id, extraA, extraB };
+  document.getElementById('editModalTitle').textContent = showCat ? '编辑任务' : '编辑名称';
+  document.getElementById('modalText').value = targetText;
+  catWrap.style.display = showCat ? 'block' : 'none';
+  if (showCat) catSel.innerHTML = buildTagOptionsHtml(targetCat);
+  document.getElementById('editModal').classList.add('open');
+}
+
+function confirmModalEdit() {
+  if (!modalContext) return;
+  const text = document.getElementById('modalText').value.trim();
+  if (!text) return;
+  const { scope, id, extraA, extraB } = modalContext;
+
+  if (scope === 'weekTask') {
+    const w = state.weeklyPlans.find(x => x.id === extraA);
+    const t = w && w.tasks.find(x => x.id === id);
+    if (t) {
+      t.text = text;
+      t.cat = document.getElementById('modalCat').value;
+      if (TAG_KEYS.includes(t.cat) && !w.activeTags.includes(t.cat)) w.activeTags.push(t.cat);
+    }
+  } else if (scope === 'monthly') {
+    const m = state.monthlyPlans[extraA];
+    const t = m && m.tasks.find(x => x.id === id);
+    if (t) {
+      t.text = text;
+      t.cat = document.getElementById('modalCat').value;
+      if (TAG_KEYS.includes(t.cat) && !m.activeTags.includes(t.cat)) m.activeTags.push(t.cat);
+    }
+  } else if (scope === 'chapter') {
+    const ch = state.subjects[extraA]?.[extraB]?.chapters.find(c => c.id === id);
+    if (ch) ch.name = text;
+  } else if (scope === 'csStep') {
+    const st = state.csProject.stages[extraA]?.tasks[extraB]?.steps.find(s => s.id === id);
+    if (st) st.text = text;
+  }
+
+  saveData();
+  renderAll();
+  closeBackdrop('editModal');
+}
+
 /* Fitness Modal & SVG Chart */
-function openFitnessModal() {
-  document.getElementById('fitDate').value = selectedDate || new Date().toISOString().slice(0, 10);
+function openFitnessModal(presetDate) {
+  document.getElementById('fitDate').value = presetDate || selectedDate || new Date().toISOString().slice(0, 10);
   renderFitnessModal();
   document.getElementById('fitnessModal').classList.add('open');
 }
@@ -1081,12 +2499,14 @@ function addFitnessLog() {
   document.getElementById('fitBench').value = '';
   document.getElementById('fitShoulder').value = '';
   saveData();
+  renderCalendar();
   renderFitnessModal();
 }
 
 function deleteFitnessLog(id) {
   state.fitnessLogs = state.fitnessLogs.filter(x => x.id !== id);
   saveData();
+  renderCalendar();
   renderFitnessModal();
 }
 
@@ -1111,7 +2531,7 @@ function renderFitnessModal() {
     const row = document.createElement('div');
     row.className = 'fit-row';
     row.innerHTML = `
-      <span><b>${item.date}</b> · 卧推 ${item.bench ?? '-'}kg · 肩推 ${item.shoulder ?? '-'}kg · 体重 ${item.weight ?? '-'}kg</span>
+      <span><b>${escapeHtml(item.date)}</b> · 卧推 ${item.bench ?? '-'}kg · 肩推 ${item.shoulder ?? '-'}kg · 体重 ${item.weight ?? '-'}kg</span>
       <button class="icon-btn del" onclick="deleteFitnessLog('${item.id}')">删</button>
     `;
     list.appendChild(row);
@@ -1206,7 +2626,7 @@ async function syncPush() {
 
   try {
     let sha = null;
-    const checkRes = await fetch(apiUrl, { headers });
+    const checkRes = await fetch(apiUrl, { headers, cache: 'no-store' });
     if (checkRes.ok) {
       const existing = await checkRes.json();
       sha = existing.sha;
@@ -1236,6 +2656,7 @@ async function syncPull() {
 
   try {
     const res = await fetch(apiUrl, {
+      cache: 'no-store',
       headers: {
         'Authorization': `Bearer ${token}`,
         'Accept': 'application/vnd.github+json'
@@ -1244,7 +2665,7 @@ async function syncPull() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     const jsonStr = base64ToUtf8(data.content);
-    state = JSON.parse(jsonStr);
+    state = normalizeState(JSON.parse(jsonStr));
     saveData(true);
     renderAll();
     statusEl.textContent = '✅ 拉取并同步成功！(' + new Date().toLocaleTimeString() + ')';
@@ -1252,128 +2673,6 @@ async function syncPull() {
   } catch (e) {
     statusEl.textContent = '❌ 拉取失败：' + e.message;
   }
-}
-
-/* Weekly & Monthly */
-function renderWeekly() {
-  const focusEl = document.getElementById('weekFocusList');
-  focusEl.innerHTML = '';
-  state.weekFocus.forEach(item => {
-    const row = document.createElement('div');
-    row.className = 'task-item' + (item.done ? ' done' : '');
-    row.innerHTML = `
-      <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleWeekFocus('${item.id}')" />
-      <span class="tag tag-${item.cat}">${CAT_LABELS[item.cat]}</span>
-      <span class="task-text">${escapeHtml(item.text)}</span>
-      <div class="task-actions">
-        <button class="icon-btn" onclick="openEditModal('weekFocus','${item.id}')">改</button>
-        <button class="icon-btn del" onclick="deleteWeekFocus('${item.id}')">删</button>
-      </div>
-    `;
-    focusEl.appendChild(row);
-  });
-
-  const grid = document.getElementById('weekGrid');
-  grid.innerHTML = '';
-  WEEKDAY_NAMES.forEach((dayName, idx) => {
-    const items = state.weeklyRoutine[idx] || [];
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="section-title"><span>${dayName}</span><span style="font-size:12px;color:var(--muted);font-weight:400;">${items.length}项</span></div>
-      <div class="task-list">${items.map(it => `
-        <div class="task-item">
-          <span class="tag tag-${it.cat}">${CAT_LABELS[it.cat]}</span>
-          <span class="task-text">${escapeHtml(it.text)}</span>
-          <button class="icon-btn" onclick="openEditModal('weekly','${it.id}',${idx})">改</button>
-          <button class="icon-btn del" onclick="deleteWeeklyItem(${idx},'${it.id}')">删</button>
-        </div>`).join('')}</div>
-      <div class="add-row">
-        <input type="text" id="wIn-${idx}" placeholder="新增安排..." />
-        <select id="wCat-${idx}"><option value="study">11408</option><option value="proj">毕设</option><option value="fit">健身</option><option value="fun">娱乐</option></select>
-        <button class="btn btn-sm btn-primary" onclick="addWeeklyItem(${idx})">+</button>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
-}
-function toggleWeekFocus(id) { const t = state.weekFocus.find(x => x.id === id); if (t) t.done = !t.done; saveData(true); renderWeekly(); }
-function addWeekFocus() {
-  const inp = document.getElementById('newWeekFocusText');
-  if (!inp.value.trim()) return;
-  state.weekFocus.push({ id: uid(), text: inp.value.trim(), cat: document.getElementById('newWeekFocusCat').value, done: false });
-  inp.value = ''; saveData(); renderWeekly();
-}
-function deleteWeekFocus(id) { state.weekFocus = state.weekFocus.filter(x => x.id !== id); saveData(); renderWeekly(); }
-function addWeeklyItem(idx) {
-  const inp = document.getElementById('wIn-' + idx);
-  if (!inp.value.trim()) return;
-  state.weeklyRoutine[idx].push({ id: uid(), text: inp.value.trim(), cat: document.getElementById('wCat-' + idx).value });
-  inp.value = ''; saveData(); renderWeekly();
-}
-function deleteWeeklyItem(idx, id) { state.weeklyRoutine[idx] = state.weeklyRoutine[idx].filter(x => x.id !== id); saveData(); renderWeekly(); }
-
-function renderMonthly() {
-  const grid = document.getElementById('monthGrid');
-  grid.innerHTML = '';
-  state.monthlyPlans.forEach((m, mIdx) => {
-    const done = m.tasks.filter(t => t.done).length;
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="section-title"><span>2027年 ${m.month}月</span><span class="phase-pill">${m.phase} · ${done}/${m.tasks.length}</span></div>
-      <div class="task-list">${m.tasks.map(t => `
-        <div class="task-item ${t.done ? 'done' : ''}">
-          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleMonthlyTask(${mIdx},'${t.id}')" />
-          <span class="tag tag-${t.cat}">${CAT_LABELS[t.cat]}</span>
-          <span class="task-text">${escapeHtml(t.text)}</span>
-          <button class="icon-btn" onclick="openEditModal('monthly','${t.id}',${mIdx})">改</button>
-          <button class="icon-btn del" onclick="deleteMonthlyTask(${mIdx},'${t.id}')">删</button>
-        </div>`).join('')}</div>
-      <div class="add-row">
-        <input type="text" id="mIn-${mIdx}" placeholder="新增月度目标..." />
-        <select id="mCat-${mIdx}"><option value="study">11408</option><option value="proj">毕设</option><option value="fit">健身</option><option value="fun">娱乐</option></select>
-        <button class="btn btn-sm btn-primary" onclick="addMonthlyTask(${mIdx})">+</button>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
-}
-function toggleMonthlyTask(mIdx, id) { const t = state.monthlyPlans[mIdx].tasks.find(x => x.id === id); if (t) t.done = !t.done; saveData(true); renderMonthly(); }
-function addMonthlyTask(mIdx) {
-  const inp = document.getElementById('mIn-' + mIdx);
-  if (!inp.value.trim()) return;
-  state.monthlyPlans[mIdx].tasks.push({ id: uid(), text: inp.value.trim(), cat: document.getElementById('mCat-' + mIdx).value, done: false });
-  inp.value = ''; saveData(); renderMonthly();
-}
-function deleteMonthlyTask(mIdx, id) { state.monthlyPlans[mIdx].tasks = state.monthlyPlans[mIdx].tasks.filter(x => x.id !== id); saveData(); renderMonthly(); }
-
-/* Edit Modal */
-function openEditModal(scope, id, extraIdx) {
-  let target = null;
-  if (scope === 'daily') target = ensureDailyLog(selectedDate).tasks.find(x => x.id === id);
-  else if (scope === 'weekFocus') target = state.weekFocus.find(x => x.id === id);
-  else if (scope === 'weekly') target = state.weeklyRoutine[extraIdx].find(x => x.id === id);
-  else if (scope === 'monthly') target = state.monthlyPlans[extraIdx].tasks.find(x => x.id === id);
-  if (!target) return;
-  modalContext = { scope, id, extraIdx };
-  document.getElementById('modalText').value = target.text;
-  document.getElementById('modalCat').value = target.cat;
-  document.getElementById('editModal').classList.add('open');
-}
-function confirmModalEdit() {
-  if (!modalContext) return;
-  const text = document.getElementById('modalText').value.trim();
-  const cat = document.getElementById('modalCat').value;
-  if (!text) return;
-  const { scope, id, extraIdx } = modalContext;
-  let target = null;
-  if (scope === 'daily') target = ensureDailyLog(selectedDate).tasks.find(x => x.id === id);
-  else if (scope === 'weekFocus') target = state.weekFocus.find(x => x.id === id);
-  else if (scope === 'weekly') target = state.weeklyRoutine[extraIdx].find(x => x.id === id);
-  else if (scope === 'monthly') target = state.monthlyPlans[extraIdx].tasks.find(x => x.id === id);
-  if (target) { target.text = text; target.cat = cat; saveData(); renderAll(); }
-  closeBackdrop('editModal');
 }
 
 /* Export / Import */
@@ -1388,8 +2687,14 @@ function importData(e) {
   const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
-    try { state = JSON.parse(ev.target.result); saveData(); renderAll(); showToast('导入成功'); }
-    catch { showToast('文件格式错误'); }
+    try {
+      state = normalizeState(JSON.parse(ev.target.result));
+      saveData();
+      renderAll();
+      showToast('导入成功');
+    } catch {
+      showToast('文件格式错误');
+    }
   };
   reader.readAsText(file); e.target.value = '';
 }
@@ -1399,6 +2704,7 @@ function renderAll() {
   renderCalendar();
   renderDailyPanel();
   renderProgress();
+  renderCsProject();
   renderWeekly();
   renderMonthly();
 }
