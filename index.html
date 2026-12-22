@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>2027 计划与生活看板 Pro</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --study: #3b82f6;
+    --study-bg: #eff6ff;
+    --proj: #8b5cf6;
+    --proj-bg: #f5f3ff;
+    --fit: #10b981;
+    --fit-bg: #ecfdf5;
+    --fun: #f59e0b;
+    --fun-bg: #fffbeb;
+    --danger: #ef4444;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 14px; }
+
+  /* Header */
+  header {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .title-group h1 { margin: 0; font-size: 19px; font-weight: 700; }
+  .title-group p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+  .header-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+  /* Buttons & Inputs */
+  button, select, input, textarea { font-family: inherit; font-size: 14px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .btn-primary { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn-primary:hover { background: #334155; }
+  .btn-fit { background: var(--fit-bg); color: #047857; border-color: #a7f3d0; font-weight: 600; }
+  .btn-sync { background: var(--study-bg); color: #1d4ed8; border-color: #bfdbfe; font-weight: 600; }
+  .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+  .btn-danger { color: var(--danger); border-color: #fecaca; background: #fff5f5; }
+
+  /* Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); }
+  .stat-value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 78px;
+    border: none;
+    background: transparent;
+    padding: 9px 10px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--text); color: #fff; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .tag-study { background: var(--study-bg); color: var(--study); }
+  .tag-proj { background: var(--proj-bg); color: var(--proj); }
+  .tag-fit { background: var(--fit-bg); color: var(--fit); }
+  .tag-fun { background: var(--fun-bg); color: var(--fun); }
+
+  /* Cards & Calendar */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .cal-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .cal-header h2 { margin: 0; font-size: 16px; }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cal-day {
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    background: #fff;
+    position: relative;
+  }
+  .cal-day:hover { border-color: #94a3b8; background: #f8fafc; }
+  .cal-day.empty { border: none; background: transparent; cursor: default; }
+  .cal-day.selected { border: 2px solid var(--text); background: #f8fafc; }
+  .cal-day-top { display: flex; justify-content: space-between; align-items: center; }
+  .cal-day-num { font-size: 13px; font-weight: 600; }
+  .diary-badge { font-size: 10px; line-height: 1; }
+  .cal-dots { display: flex; gap: 3px; flex-wrap: wrap; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-study { background: var(--study); }
+  .dot-proj { background: var(--proj); }
+  .dot-fit { background: var(--fit); }
+  .dot-fun { background: var(--fun); }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* Sub-tabs inside Daily Panel */
+  .sub-tabs {
+    display: flex;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+  }
+  .sub-tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 6px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .sub-tab-btn.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+  /* Tasks */
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .task-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .task-item.done { background: #f8fafc; }
+  .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+  .task-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--text); cursor: pointer; flex-shrink: 0; }
+  .task-text { flex: 1; font-size: 13.5px; word-break: break-word; }
+  .task-actions { display: flex; gap: 2px; flex-shrink: 0; }
+  .icon-btn {
+    border: none; background: transparent; color: var(--muted);
+    cursor: pointer; padding: 3px 6px; border-radius: 6px; font-size: 12px;
+  }
+  .icon-btn:hover { background: #f1f5f9; color: var(--text); }
+  .icon-btn.del:hover { background: #fee2e2; color: var(--danger); }
+
+  .add-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .add-row input[type="text"], .add-row input[type="number"], .add-row input[type="date"] {
+    flex: 1; min-width: 120px; padding: 8px 10px;
+    border: 1px solid var(--border); border-radius: 9px; font-size: 14px;
+  }
+  .add-row select { padding: 8px; border: 1px solid var(--border); border-radius: 9px; background: #fff; }
+
+  /* Diary & Photos */
+  textarea.diary-box {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #fafafa;
+  }
+  textarea.diary-box:focus { outline: none; border-color: var(--text); background: #fff; }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .photo-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+  }
+  .photo-card img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; display: block; }
+  .photo-del {
+    position: absolute; top: 4px; right: 4px;
+    background: rgba(15,23,42,0.7); color: #fff;
+    border: none; border-radius: 50%; width: 22px; height: 22px;
+    font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Progress Bars (11408 & Math) */
+  .prog-section-title { font-size: 15px; font-weight: 700; margin: 4px 0 10px; color: var(--text); }
+  .prog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .subject-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .subject-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .subject-head h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .subject-pct { font-size: 14px; font-weight: 700; color: var(--study); }
+  .bar-track {
+    width: 100%;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+  .chapters-wrap {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    display: none;
+  }
+  .chapters-wrap.open { display: block; }
+
+  /* Weekly & Monthly */
+  .week-grid, .month-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .phase-pill {
+    font-size: 11px; padding: 3px 8px; border-radius: 99px;
+    background: #f1f5f9; color: #475569; font-weight: 600;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: none; align-items: center; justify-content: center;
+    padding: 14px; z-index: 999;
+    overflow-y: auto;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 18px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .modal-head h3 { margin: 0; font-size: 16px; }
+  .modal-field { margin-bottom: 10px; }
+  .modal-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .modal-field input, .modal-field select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px;
+  }
+
+  /* Fitness Chart */
+  .fit-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .chart-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+  }
+  .chart-summary {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .fit-history {
+    max-height: 180px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  /* Lightbox */
+  .lightbox img { max-width: 100%; max-height: 80vh; border-radius: 10px; display: block; margin: 0 auto; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: #fff; padding: 8px 16px;
+    border-radius: 99px; font-size: 13px; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s; z-index: 2000;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 780px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .cal-layout { grid-template-columns: 1fr; }
+    .cal-day { padding: 4px; }
+    .cal-day-num { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-group">
+      <h1>2027 计划与生活看板</h1>
+      <p>11408 · 毕设 · 健身与日记</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm btn-fit" onclick="openFitnessModal()">📈 健身曲线</button>
+      <button class="btn btn-sm btn-sync" onclick="openSyncModal()">🔒 私有库同步</button>
+      <button class="btn btn-sm" onclick="exportData()">导出</button>
+      <button class="btn btn-sm" onclick="document.getElementById('importFile').click()">导入</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">距 2027 考研 (12/25)</div>
+      <div class="stat-value" id="statCountdown">-- 天</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">数学一总进度</div>
+      <div class="stat-value" id="statMathPct" style="color:var(--study)">0%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">408 总进度</div>
+      <div class="stat-value" id="stat408Pct" style="color:var(--proj)">0%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">最新体重 / 卧推</div>
+      <div class="stat-value" id="statFitLatest" style="color:var(--fit);font-size:17px;">-- / --</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('calendar', this)">日历 & 日记</button>
+    <button class="tab-btn" onclick="switchTab('progress', this)">11408 进度</button>
+    <button class="tab-btn" onclick="switchTab('weekly', this)">每周计划</button>
+    <button class="tab-btn" onclick="switchTab('monthly', this)">每月规划</button>
+  </div>
+
+  <!-- VIEW 1: CALENDAR & DIARY -->
+  <section id="view-calendar" class="view active">
+    <div class="cal-layout">
+      <div class="card">
+        <div class="cal-header">
+          <button class="btn btn-sm" onclick="changeMonth(-1)">← 上月</button>
+          <h2 id="calTitle">2027年 1月</h2>
+          <button class="btn btn-sm" onclick="changeMonth(1)">下月 →</button>
+        </div>
+        <div class="cal-weekdays">
+          <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+        <div class="legend">
+          <span><i class="dot dot-study"></i>11408</span>
+          <span><i class="dot dot-proj"></i>毕设</span>
+          <span><i class="dot dot-fit"></i>健身</span>
+          <span><i class="dot dot-fun"></i>娱乐</span>
+          <span>📝 有日记/图</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span id="selectedDateLabel">2027-01-01</span>
+          <button class="btn btn-sm" onclick="copyWeeklyToSelectedDate()">导入周计划</button>
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab-btn active" id="subBtnTasks" onclick="switchDailySubTab('tasks')">✅ 打卡任务</button>
+          <button class="sub-tab-btn" id="subBtnDiary" onclick="switchDailySubTab('diary')">📝 日记 & 照片</button>
+        </div>
+
+        <!-- Daily Tasks -->
+        <div id="dailySubTasks">
+          <div class="task-list" id="dailyTaskList"></div>
+          <div class="add-row">
+            <input type="text" id="newDailyText" placeholder="添加当天任务..." />
+            <select id="newDailyCat">
+              <option value="study">11408</option>
+              <option value="proj">毕设</option>
+              <option value="fit">健身</option>
+              <option value="fun">娱乐</option>
+            </select>
+            <button class="btn btn-primary" onclick="addDailyTask()">添加</button>
+          </div>
+        </div>
+
+        <!-- Daily Diary & Photos -->
+        <div id="dailySubDiary" style="display:none;">
+          <textarea id="dailyNote" class="diary-box" placeholder="写下今天的心情、刷题复盘、或者出去玩了什么..." oninput="saveDailyNote()"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+            <span style="font-size:12px;color:var(--muted);">今日照片（自动压缩保存）</span>
+            <button class="btn btn-sm btn-primary" onclick="document.getElementById('diaryPhotoInput').click()">+ 添加照片</button>
+            <input type="file" id="diaryPhotoInput" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)" />
+          </div>
+          <div class="photo-grid" id="dailyPhotoGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: 11408 & MATH PROGRESS -->
+  <section id="view-progress" class="view">
+    <div class="prog-section-title">📐 数学一进度（点击卡片展开章节）</div>
+    <div class="prog-grid" id="mathProgGrid"></div>
+
+    <div class="prog-section-title">💻 408 专业课进度（点击卡片展开章节）</div>
+    <div class="prog-grid" id="cs408ProgGrid"></div>
+  </section>
+
+  <!-- VIEW 3: WEEKLY -->
+  <section id="view-weekly" class="view">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="section-title"><span>本周核心重点</span></div>
+      <div class="task-list" id="weekFocusList"></div>
+      <div class="add-row">
+        <input type="text" id="newWeekFocusText" placeholder="添加本周重点目标..." />
+        <select id="newWeekFocusCat">
+          <option value="study">11408</option>
+          <option value="proj">毕设</option>
+          <option value="fit">健身</option>
+          <option value="fun">娱乐</option>
+        </select>
+        <button class="btn btn-primary" onclick="addWeekFocus()">添加</button>
+      </div>
+    </div>
+    <div class="week-grid" id="weekGrid"></div>
+  </section>
+
+  <!-- VIEW 4: MONTHLY -->
+  <section id="view-monthly" class="view">
+    <div class="month-grid" id="monthGrid"></div>
+  </section>
+</div>
+
+<!-- MODAL 1: FITNESS & CHART -->
+<div class="modal-backdrop" id="fitnessModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📈 健身数据与变化曲线</h3>
+      <button class="btn btn-sm" onclick="closeBackdrop('fitnessModal')">关闭</button>
+    </div>
+    <div class="fit-inputs">
+      <div>
+        <label style="font-size:12px;color:var(--muted);">日期</label>
+        <input type="date" id="fitDate" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:8px;" />
+      </div>
+      <div>
+        <label style="font-size:12px;color:var(--muted);">体重 (kg)</label>
+        <input type="number" step="0.1" id="fitWeight" placeholder="如 70.5" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:8px;" />
+      </div>
+      <div>
+        <label style="font-size:12px;color:var(--muted);">卧推 (kg)</label>
+        <input type="number" step="0.5" id="fitBench" placeholder="如 60" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:8px;" />
+      </div>
+      <div>
+        <label style="font-size:12px;color:var(--muted);">肩推 (kg)</label>
+        <input type="number" step="0.5" id="fitShoulder" placeholder="如 35" style="width:100%;padding:7px;border:1px solid var(--border);border-radius:8px;" />
+      </div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="addFitnessLog()">记录今日数据</button>
+
+    <div class="sub-tabs" style="margin-top:14px;">
+      <button class="sub-tab-btn active" id="chartTabBench" onclick="switchChartMetric('bench')">卧推 (kg)</button>
+      <button class="sub-tab-btn" id="chartTabShoulder" onclick="switchChartMetric('shoulder')">肩推 (kg)</button>
+      <button class="sub-tab-btn" id="chartTabWeight" onclick="switchChartMetric('weight')">体重 (kg)</button>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-summary" id="chartSummary">暂无数据</div>
+      <div id="chartSvgWrap"></div>
+    </div>
+
+    <div style="font-size:13px;font-weight:600;margin-bottom:6px;">历史记录</div>
+    <div class="fit-history" id="fitHistoryList"></div>
+  </div>
+</div>
+
+<!-- MODAL 2: CLOUD SYNC (GITHUB PRIVATE REPO) -->
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🔒 私有仓库云端同步 (GitHub Private Repo)</h3>
+      <button class="btn btn-sm" onclick="closeBackdrop('syncModal')">关闭</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.6;">
+      数据存放在你自己的 GitHub 私有仓库中，外人完全不可见。<br/>
+      1. 在 GitHub 新建一个 <b>Private</b> 仓库（勾选 Add a README）。<br/>
+      2. 生成仅限该仓库 <b>Contents (Read and write)</b> 权限的 Fine-grained Token。<br/>
+      3. 在 Mac 和手机上填好仓库名和 Token，即可随时双向同步。
+    </p>
+    <div class="modal-field">
+      <label>私有仓库名 (格式：你的用户名/仓库名)</label>
+      <input type="text" id="syncRepo" placeholder="例如：yourname/my-2027-data" />
+    </div>
+    <div class="modal-field">
+      <label>GitHub Token (仅保存在当前设备本地)</label>
+      <input type="password" id="syncToken" placeholder="github_pat_xxxxxxxxxxxx" />
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="syncPush()">⬆️ 上传到私有库</button>
+      <button class="btn btn-sync" style="flex:1;" onclick="syncPull()">⬇️ 从私有库拉取</button>
+    </div>
+    <div id="syncStatus" style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center;"></div>
+  </div>
+</div>
+
+<!-- MODAL 3: EDIT TASK -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-head">
+      <h3>编辑内容</h3>
+      <button class="btn btn-sm" onclick="closeBackdrop('editModal')">取消</button>
+    </div>
+    <div class="modal-field">
+      <label>内容</label>
+      <input type="text" id="modalText" />
+    </div>
+    <div class="modal-field" id="modalCatWrap">
+      <label>分类</label>
+      <select id="modalCat">
+        <option value="study">11408</option>
+        <option value="proj">毕设</option>
+        <option value="fit">健身</option>
+        <option value="fun">娱乐</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="confirmModalEdit()">保存修改</button>
+  </div>
+</div>
+
+<!-- MODAL 4: IMAGE LIGHTBOX -->
+<div class="modal-backdrop" id="lightboxModal" onclick="closeBackdrop('lightboxModal')">
+  <div class="lightbox">
+    <img id="lightboxImg" src="" alt="预览" />
+  </div>
+</div>
+
+<div class="toast" id="toast">已保存</div>
+
+<script>
+const STORAGE_KEY = 'plan_2027_pro_v3';
+const SYNC_CFG_KEY = 'plan_2027_repo_sync_cfg';
+const SYNC_FILE_PATH = '2027_plan_data.json';
+const CAT_LABELS = { study: '11408', proj: '毕设', fit: '健身', fun: '娱乐' };
+const WEEKDAY_NAMES = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+
+function uid() {
+  return Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
+}
+
+function makeChapters(arr) {
+  return arr.map(name => ({ id: uid(), name, done: false }));
+}
+
+function createDefaultData() {
+  return {
+    dailyLogs: {},
+    fitnessLogs: [],
+    subjects: {
+      math: [
+        { id: 'gaoshu', name: '高等数学', color: '#3b82f6', chapters: makeChapters(['第1章 函数与极限','第2章 导数与微分','第3章 微分中值定理','第4章 不定积分','第5章 定积分','第6章 定积分的应用','第7章 微分方程','第8章 向量代数与空间解析几何','第9章 多元函数微分法','第10章 重积分','第11章 曲线与曲面积分','第12章 无穷级数']) },
+        { id: 'xiandai', name: '线性代数', color: '#0ea5e9', chapters: makeChapters(['第1章 行列式','第2章 矩阵','第3章 向量','第4章 线性方程组','第5章 特征值与特征向量','第6章 二次型']) },
+        { id: 'gailv', name: '概率论与数理统计', color: '#6366f1', chapters: makeChapters(['第1章 随机事件与概率','第2章 一维随机变量','第3章 多维随机变量','第4章 数字特征','第5章 大数定律与中心极限定理','第6章 数理统计基本概念','第7章 参数估计与假设检验']) }
+      ],
+      cs408: [
+        { id: 'ds', name: '数据结构', color: '#8b5cf6', chapters: makeChapters(['第1章 绪论','第2章 线性表','第3章 栈和队列','第4章 串','第5章 树与二叉树','第6章 图','第7章 查找','第8章 排序']) },
+        { id: 'co', name: '计算机组成原理', color: '#a855f7', chapters: makeChapters(['第1章 计算机系统概述','第2章 数据的表示和运算','第3章 存储系统','第4章 指令系统','第5章 中央处理器(CPU)','第6章 总线','第7章 输入输出(I/O)系统']) },
+        { id: 'os', name: '操作系统', color: '#ec4899', chapters: makeChapters(['第1章 操作系统概述','第2章 进程与线程','第3章 内存管理','第4章 文件管理','第5章 输入输出(I/O)管理']) },
+        { id: 'cn', name: '计算机网络', color: '#f43f5e', chapters: makeChapters(['第1章 计算机网络体系结构','第2章 物理层','第3章 数据链路层','第4章 网络层','第5章 传输层','第6章 应用层']) }
+      ]
+    },
+    weekFocus: [
+      { id: uid(), text: '数学一：每天雷打不动 3 小时基础+做题', cat: 'study', done: false },
+      { id: uid(), text: '408 专业课 + 力扣高频基础题', cat: 'study', done: false },
+      { id: uid(), text: '推进个人项目 / 毕设实验', cat: 'proj', done: false },
+      { id: uid(), text: '本周 3 次力量训练 + 1 次有氧/球类', cat: 'fit', done: false }
+    ],
+    weeklyRoutine: {
+      0: [{ id: uid(), text: '上午：数学一', cat: 'study' }, { id: uid(), text: '下午：408 + 2道力扣', cat: 'study' }, { id: uid(), text: '晚上：推日力量训练（卧推/肩推）', cat: 'fit' }],
+      1: [{ id: uid(), text: '上午：数学一 + 错题', cat: 'study' }, { id: uid(), text: '下午：毕设/项目实验', cat: 'proj' }, { id: uid(), text: '晚上：英语精读/单词', cat: 'study' }],
+      2: [{ id: uid(), text: '上午：数学一推进', cat: 'study' }, { id: uid(), text: '下午：408 专业课', cat: 'study' }, { id: uid(), text: '晚上：拉日力量训练', cat: 'fit' }],
+      3: [{ id: uid(), text: '上午：数学一推进', cat: 'study' }, { id: uid(), text: '下午：毕设/项目推进', cat: 'proj' }, { id: uid(), text: '晚上：英语 + 放松', cat: 'fun' }],
+      4: [{ id: uid(), text: '上午：数学一复盘', cat: 'study' }, { id: uid(), text: '下午：408 刷题', cat: 'study' }, { id: uid(), text: '晚上：腿日力量训练', cat: 'fit' }],
+      5: [{ id: uid(), text: '上午：数学/408 综合练习', cat: 'study' }, { id: uid(), text: '下午：户外运动', cat: 'fit' }, { id: uid(), text: '晚上：聚餐/放松', cat: 'fun' }],
+      6: [{ id: uid(), text: '上午：本周复盘', cat: 'study' }, { id: uid(), text: '下午：打游戏/彻底放空', cat: 'fun' }]
+    },
+    monthlyPlans: [
+      { month: 1, phase: '筑基启动', tasks: [{ id: uid(), text: '项目核心训练与部署跑通', cat: 'proj', done: false }, { id: uid(), text: '408数据结构 + 力扣基础', cat: 'study', done: false }, { id: uid(), text: '数学一高数启动 + 英语单词', cat: 'study', done: false }, { id: uid(), text: '每周3练习惯定型', cat: 'fit', done: false }] },
+      { month: 2, phase: '项目收尾', tasks: [{ id: uid(), text: '完成项目MVP封存并绑定毕设', cat: 'proj', done: false }, { id: uid(), text: '高数推进 + 数据结构收尾', cat: 'study', done: false }, { id: uid(), text: '记录卧推/肩推/体重曲线', cat: 'fit', done: false }] },
+      { month: 3, phase: '全面入轨', tasks: [{ id: uid(), text: '全面切入11408，开启计组', cat: 'study', done: false }, { id: uid(), text: '敲定毕设完整实验方案', cat: 'proj', done: false }, { id: uid(), text: '月底短途放松', cat: 'fun', done: false }] },
+      { month: 4, phase: '一轮攻坚', tasks: [{ id: uid(), text: '啃下计组 + 数一基础习题', cat: 'study', done: false }, { id: uid(), text: '英语早年真题阅读精读', cat: 'study', done: false }, { id: uid(), text: '每周固定时间推毕设', cat: 'proj', done: false }] },
+      { month: 5, phase: '双线推进', tasks: [{ id: uid(), text: '408操作系统 + 线代/概率启动', cat: 'study', done: false }, { id: uid(), text: '毕设核心实验数据过半', cat: 'proj', done: false }, { id: uid(), text: '5月假期周边散心', cat: 'fun', done: false }] },
+      { month: 6, phase: '一轮收官', tasks: [{ id: uid(), text: '408计网收尾，完成一轮扫盲', cat: 'study', done: false }, { id: uid(), text: '6月底完成数学一全部基础轮', cat: 'study', done: false }] },
+      { month: 7, phase: '暑假强化', tasks: [{ id: uid(), text: '数学一 & 408 全面进入强化轮', cat: 'study', done: false }, { id: uid(), text: '英语近10年真题阅读', cat: 'study', done: false }, { id: uid(), text: '坚持每周3练防失眠', cat: 'fit', done: false }] },
+      { month: 8, phase: '强化回血', tasks: [{ id: uid(), text: '数一/408 错题本 + 政治强化课', cat: 'study', done: false }, { id: uid(), text: '8月底完成毕设初稿框架', cat: 'proj', done: false }, { id: uid(), text: '8月中旬安排3天旅行大放风', cat: 'fun', done: false }] },
+      { month: 9, phase: '真题实战', tasks: [{ id: uid(), text: '9月下旬卡点刷数一/408真题', cat: 'study', done: false }, { id: uid(), text: '408算法改为纸上手写代码', cat: 'study', done: false }] },
+      { month: 10, phase: '查漏补缺', tasks: [{ id: uid(), text: '真题二刷 + 英语大小作文模板', cat: 'study', done: false }, { id: uid(), text: '核对备选升学材料与时间', cat: 'proj', done: false }] },
+      { month: 11, phase: '模考冲刺', tasks: [{ id: uid(), text: '高质量模拟卷 + 政治选择题', cat: 'study', done: false }, { id: uid(), text: '办妥备选报名手续', cat: 'proj', done: false }] },
+      { month: 12, phase: '决战收官', tasks: [{ id: uid(), text: '冲刺背诵 + 保持手感 + 走上考场', cat: 'study', done: false }, { id: uid(), text: '考完彻底放飞跨年旅行！', cat: 'fun', done: false }] }
+    ]
+  };
+}
+
+let state = loadData();
+let currentMonth = 0;
+let selectedDate = '2027-01-01';
+let currentDailySub = 'tasks';
+let currentChartMetric = 'bench';
+let openSubjects = new Set();
+let modalContext = null;
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (!parsed.subjects) parsed.subjects = createDefaultData().subjects;
+      if (!parsed.fitnessLogs) parsed.fitnessLogs = [];
+      return parsed;
+    }
+  } catch (e) {}
+  return createDefaultData();
+}
+
+function saveData(silent = false) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (!silent) showToast('已保存');
+  } catch (e) {
+    showToast('存储空间不足，请删减部分旧照片');
+  }
+  updateStats();
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove('show'), 1600);
+}
+
+function closeBackdrop(id) { document.getElementById(id).classList.remove('open'); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* Main Tabs */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+}
+
+/* Stats */
+function calcGroupPct(list) {
+  let tot = 0, done = 0;
+  list.forEach(s => { tot += s.chapters.length; done += s.chapters.filter(c => c.done).length; });
+  return tot ? Math.round((done / tot) * 100) : 0;
+}
+
+function updateStats() {
+  const diff = Math.max(0, Math.ceil((new Date('2027-12-25T08:30:00') - new Date()) / 86400000));
+  document.getElementById('statCountdown').textContent = diff + ' 天';
+  document.getElementById('statMathPct').textContent = calcGroupPct(state.subjects.math) + '%';
+  document.getElementById('stat408Pct').textContent = calcGroupPct(state.subjects.cs408) + '%';
+
+  const sorted = [...state.fitnessLogs].sort((a, b) => b.date.localeCompare(a.date));
+  const latestW = sorted.find(x => x.weight != null)?.weight;
+  const latestB = sorted.find(x => x.bench != null)?.bench;
+  document.getElementById('statFitLatest').textContent = `${latestW ?? '--'}kg / ${latestB ?? '--'}kg`;
+}
+
+/* Calendar & Daily */
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function ensureDailyLog(dateStr) {
+  if (!state.dailyLogs[dateStr]) {
+    state.dailyLogs[dateStr] = {
+      tasks: [
+        { id: uid(), text: '数学一学习', cat: 'study', done: false },
+        { id: uid(), text: '408 专业课 / 力扣', cat: 'study', done: false },
+        { id: uid(), text: '英语单词 & 阅读', cat: 'study', done: false },
+        { id: uid(), text: '健身 / 运动', cat: 'fit', done: false }
+      ],
+      note: '',
+      photos: []
+    };
+  }
+  if (!state.dailyLogs[dateStr].photos) state.dailyLogs[dateStr].photos = [];
+  return state.dailyLogs[dateStr];
+}
+
+function renderCalendar() {
+  document.getElementById('calTitle').textContent = `2027年 ${currentMonth + 1}月`;
+  const container = document.getElementById('calDays');
+  container.innerHTML = '';
+  const firstDay = new Date(2027, currentMonth, 1).getDay();
+  const offset = firstDay === 0 ? 6 : firstDay - 1;
+  const days = new Date(2027, currentMonth + 1, 0).getDate();
+
+  for (let i = 0; i < offset; i++) container.appendChild(Object.assign(document.createElement('div'), { className: 'cal-day empty' }));
+
+  for (let d = 1; d <= days; d++) {
+    const dateStr = `2027-${pad(currentMonth + 1)}-${pad(d)}`;
+    const cell = document.createElement('div');
+    cell.className = 'cal-day' + (dateStr === selectedDate ? ' selected' : '');
+    cell.onclick = () => { selectedDate = dateStr; renderCalendar(); renderDailyPanel(); };
+
+    const log = state.dailyLogs[dateStr];
+    const doneCats = new Set();
+    let hasDiary = false;
+    if (log) {
+      (log.tasks || []).filter(t => t.done).forEach(t => doneCats.add(t.cat));
+      if ((log.note && log.note.trim()) || (log.photos && log.photos.length > 0)) hasDiary = true;
+    }
+    let dots = '';
+    ['study', 'proj', 'fit', 'fun'].forEach(c => { if (doneCats.has(c)) dots += `<i class="dot dot-${c}"></i>`; });
+
+    cell.innerHTML = `
+      <div class="cal-day-top">
+        <span class="cal-day-num">${d}</span>
+        ${hasDiary ? '<span class="diary-badge">📝</span>' : ''}
+      </div>
+      <div class="cal-dots">${dots}</div>
+    `;
+    container.appendChild(cell);
+  }
+}
+
+function changeMonth(delta) {
+  currentMonth = Math.min(11, Math.max(0, currentMonth + delta));
+  selectedDate = `2027-${pad(currentMonth + 1)}-01`;
+  renderCalendar();
+  renderDailyPanel();
+}
+
+function switchDailySubTab(tab) {
+  currentDailySub = tab;
+  document.getElementById('subBtnTasks').classList.toggle('active', tab === 'tasks');
+  document.getElementById('subBtnDiary').classList.toggle('active', tab === 'diary');
+  document.getElementById('dailySubTasks').style.display = tab === 'tasks' ? 'block' : 'none';
+  document.getElementById('dailySubDiary').style.display = tab === 'diary' ? 'block' : 'none';
+}
+
+function renderDailyPanel() {
+  const dObj = new Date(selectedDate + 'T00:00:00');
+  const wdIdx = dObj.getDay() === 0 ? 6 : dObj.getDay() - 1;
+  document.getElementById('selectedDateLabel').textContent = `${selectedDate} (${WEEKDAY_NAMES[wdIdx]})`;
+
+  const log = ensureDailyLog(selectedDate);
+  const listEl = document.getElementById('dailyTaskList');
+  listEl.innerHTML = '';
+  log.tasks.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'task-item' + (t.done ? ' done' : '');
+    row.innerHTML = `
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleDailyTask('${t.id}')" />
+      <span class="tag tag-${t.cat}">${CAT_LABELS[t.cat]}</span>
+      <span class="task-text">${escapeHtml(t.text)}</span>
+      <div class="task-actions">
+        <button class="icon-btn" onclick="openEditModal('daily','${t.id}')">改</button>
+        <button class="icon-btn del" onclick="deleteDailyTask('${t.id}')">删</button>
+      </div>
+    `;
+    listEl.appendChild(row);
+  });
+
+  document.getElementById('dailyNote').value = log.note || '';
+  renderDailyPhotos(log.photos);
+}
+
+function renderDailyPhotos(photos) {
+  const grid = document.getElementById('dailyPhotoGrid');
+  grid.innerHTML = '';
+  (photos || []).forEach((src, idx) => {
+    const card = document.createElement('div');
+    card.className = 'photo-card';
+    card.innerHTML = `
+      <img src="${src}" onclick="openLightbox('${src}')" />
+      <button class="photo-del" onclick="deleteDailyPhoto(${idx})">×</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function handlePhotoUpload(e) {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  const log = ensureDailyLog(selectedDate);
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 800;
+        let w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const compressed = canvas.toDataURL('image/jpeg', 0.65);
+        log.photos.push(compressed);
+        saveData();
+        renderCalendar();
+        renderDailyPhotos(log.photos);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+
+function deleteDailyPhoto(idx) {
+  const log = ensureDailyLog(selectedDate);
+  log.photos.splice(idx, 1);
+  saveData();
+  renderCalendar();
+  renderDailyPhotos(log.photos);
+}
+
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxModal').classList.add('open');
+}
+
+function toggleDailyTask(id) {
+  const t = ensureDailyLog(selectedDate).tasks.find(x => x.id === id);
+  if (t) t.done = !t.done;
+  saveData(true); renderCalendar(); renderDailyPanel();
+}
+function addDailyTask() {
+  const inp = document.getElementById('newDailyText');
+  if (!inp.value.trim()) return;
+  ensureDailyLog(selectedDate).tasks.push({ id: uid(), text: inp.value.trim(), cat: document.getElementById('newDailyCat').value, done: false });
+  inp.value = ''; saveData(); renderDailyPanel();
+}
+function deleteDailyTask(id) {
+  const log = ensureDailyLog(selectedDate);
+  log.tasks = log.tasks.filter(x => x.id !== id);
+  saveData(); renderCalendar(); renderDailyPanel();
+}
+function saveDailyNote() {
+  ensureDailyLog(selectedDate).note = document.getElementById('dailyNote').value;
+  saveData(true); renderCalendar();
+}
+function copyWeeklyToSelectedDate() {
+  const dObj = new Date(selectedDate + 'T00:00:00');
+  const wdIdx = dObj.getDay() === 0 ? 6 : dObj.getDay() - 1;
+  ensureDailyLog(selectedDate).tasks = (state.weeklyRoutine[wdIdx] || []).map(r => ({ id: uid(), text: r.text, cat: r.cat, done: false }));
+  saveData(); renderCalendar(); renderDailyPanel();
+  showToast(`已导入${WEEKDAY_NAMES[wdIdx]}计划`);
+}
+
+/* Progress View (Math & 408) */
+function renderProgress() {
+  renderSubjectGroup('math', 'mathProgGrid');
+  renderSubjectGroup('cs408', 'cs408ProgGrid');
+}
+
+function renderSubjectGroup(groupKey, containerId) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = '';
+  state.subjects[groupKey].forEach((subj, sIdx) => {
+    const done = subj.chapters.filter(c => c.done).length;
+    const total = subj.chapters.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const isOpen = openSubjects.has(subj.id);
+
+    const card = document.createElement('div');
+    card.className = 'subject-card';
+    const chHtml = subj.chapters.map(ch => `
+      <div class="task-item ${ch.done ? 'done' : ''}" style="padding:6px 9px;">
+        <input type="checkbox" ${ch.done ? 'checked' : ''} onchange="toggleChapter('${groupKey}', ${sIdx}, '${ch.id}')" />
+        <span class="task-text">${escapeHtml(ch.name)}</span>
+        <button class="icon-btn del" onclick="deleteChapter('${groupKey}', ${sIdx}, '${ch.id}')">删</button>
+      </div>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="subject-head" onclick="toggleSubjectOpen('${subj.id}')">
+        <h3>${escapeHtml(subj.name)} <span style="font-size:12px;color:var(--muted);font-weight:400;">(${done}/${total}章)</span></h3>
+        <span class="subject-pct" style="color:${subj.color}">${pct}% ${isOpen ? '▾' : '▸'}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${subj.color};"></div></div>
+      <div class="chapters-wrap ${isOpen ? 'open' : ''}">
+        <div class="task-list">${chHtml}</div>
+        <div class="add-row">
+          <input type="text" id="chIn-${subj.id}" placeholder="新增章节..." />
+          <button class="btn btn-sm btn-primary" onclick="addChapter('${groupKey}', ${sIdx}, '${subj.id}')">+</button>
+        </div>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function toggleSubjectOpen(id) {
+  if (openSubjects.has(id)) openSubjects.delete(id); else openSubjects.add(id);
+  renderProgress();
+}
+function toggleChapter(groupKey, sIdx, chId) {
+  const ch = state.subjects[groupKey][sIdx].chapters.find(c => c.id === chId);
+  if (ch) ch.done = !ch.done;
+  saveData(true); renderProgress();
+}
+function addChapter(groupKey, sIdx, subjId) {
+  const inp = document.getElementById('chIn-' + subjId);
+  if (!inp.value.trim()) return;
+  state.subjects[groupKey][sIdx].chapters.push({ id: uid(), name: inp.value.trim(), done: false });
+  inp.value = ''; saveData(); renderProgress();
+}
+function deleteChapter(groupKey, sIdx, chId) {
+  state.subjects[groupKey][sIdx].chapters = state.subjects[groupKey][sIdx].chapters.filter(c => c.id !== chId);
+  saveData(); renderProgress();
+}
+
+/* Fitness Modal & SVG Chart */
+function openFitnessModal() {
+  document.getElementById('fitDate').value = selectedDate || new Date().toISOString().slice(0, 10);
+  renderFitnessModal();
+  document.getElementById('fitnessModal').classList.add('open');
+}
+
+function addFitnessLog() {
+  const date = document.getElementById('fitDate').value;
+  const weight = parseFloat(document.getElementById('fitWeight').value);
+  const bench = parseFloat(document.getElementById('fitBench').value);
+  const shoulder = parseFloat(document.getElementById('fitShoulder').value);
+  if (!date || (isNaN(weight) && isNaN(bench) && isNaN(shoulder))) {
+    showToast('请至少填写一项数值');
+    return;
+  }
+  const existing = state.fitnessLogs.find(x => x.date === date);
+  if (existing) {
+    if (!isNaN(weight)) existing.weight = weight;
+    if (!isNaN(bench)) existing.bench = bench;
+    if (!isNaN(shoulder)) existing.shoulder = shoulder;
+  } else {
+    state.fitnessLogs.push({
+      id: uid(), date,
+      weight: isNaN(weight) ? null : weight,
+      bench: isNaN(bench) ? null : bench,
+      shoulder: isNaN(shoulder) ? null : shoulder
+    });
+  }
+  document.getElementById('fitWeight').value = '';
+  document.getElementById('fitBench').value = '';
+  document.getElementById('fitShoulder').value = '';
+  saveData();
+  renderFitnessModal();
+}
+
+function deleteFitnessLog(id) {
+  state.fitnessLogs = state.fitnessLogs.filter(x => x.id !== id);
+  saveData();
+  renderFitnessModal();
+}
+
+function switchChartMetric(m) {
+  currentChartMetric = m;
+  document.getElementById('chartTabBench').classList.toggle('active', m === 'bench');
+  document.getElementById('chartTabShoulder').classList.toggle('active', m === 'shoulder');
+  document.getElementById('chartTabWeight').classList.toggle('active', m === 'weight');
+  renderFitnessChart();
+}
+
+function renderFitnessModal() {
+  renderFitnessChart();
+  const list = document.getElementById('fitHistoryList');
+  list.innerHTML = '';
+  const sorted = [...state.fitnessLogs].sort((a, b) => b.date.localeCompare(a.date));
+  if (!sorted.length) {
+    list.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center;padding:10px;">暂无记录，快记下第一条数据吧</div>';
+    return;
+  }
+  sorted.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'fit-row';
+    row.innerHTML = `
+      <span><b>${item.date}</b> · 卧推 ${item.bench ?? '-'}kg · 肩推 ${item.shoulder ?? '-'}kg · 体重 ${item.weight ?? '-'}kg</span>
+      <button class="icon-btn del" onclick="deleteFitnessLog('${item.id}')">删</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function renderFitnessChart() {
+  const wrap = document.getElementById('chartSvgWrap');
+  const summary = document.getElementById('chartSummary');
+  const pts = state.fitnessLogs
+    .filter(x => x[currentChartMetric] != null)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const labels = { bench: '卧推', shoulder: '肩推', weight: '体重' };
+  const colors = { bench: '#10b981', shoulder: '#3b82f6', weight: '#f59e0b' };
+
+  if (!pts.length) {
+    summary.textContent = `暂无${labels[currentChartMetric]}数据`;
+    wrap.innerHTML = '<div style="height:140px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;">记录 2 条以上数据即可生成变化曲线</div>';
+    return;
+  }
+
+  const vals = pts.map(p => p[currentChartMetric]);
+  const minV = Math.min(...vals), maxV = Math.max(...vals);
+  const latest = vals[vals.length - 1];
+  summary.innerHTML = `<span>最新：<b>${latest} kg</b></span><span>最低：${minV} kg / 最高：${maxV} kg</span>`;
+
+  const W = 480, H = 170, padX = 34, padY = 22;
+  const range = (maxV - minV) || 1;
+  const coords = pts.map((p, i) => {
+    const x = pts.length === 1 ? W / 2 : padX + (i / (pts.length - 1)) * (W - padX * 2);
+    const y = H - padY - ((p[currentChartMetric] - minV) / range) * (H - padY * 2);
+    return { x, y, val: p[currentChartMetric], date: p.date.slice(5) };
+  });
+
+  const pathD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x} ${c.y}`).join(' ');
+  const dotsSvg = coords.map(c => `
+    <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="${colors[currentChartMetric]}" stroke="#fff" stroke-width="2" />
+    <text x="${c.x}" y="${c.y - 9}" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">${c.val}</text>
+    <text x="${c.x}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#64748b">${c.date}</text>
+  `).join('');
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+      <line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="#e2e8f0" stroke-width="1" />
+      <path d="${pathD}" fill="none" stroke="${colors[currentChartMetric]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      ${dotsSvg}
+    </svg>
+  `;
+}
+
+/* Cloud Sync (GitHub Private Repo) */
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\s/g, ''));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function openSyncModal() {
+  const cfg = JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || '{}');
+  document.getElementById('syncRepo').value = cfg.repo || '';
+  document.getElementById('syncToken').value = cfg.token || '';
+  document.getElementById('syncStatus').textContent = '';
+  document.getElementById('syncModal').classList.add('open');
+}
+
+function saveSyncCfg() {
+  const repo = document.getElementById('syncRepo').value.trim();
+  const token = document.getElementById('syncToken').value.trim();
+  localStorage.setItem(SYNC_CFG_KEY, JSON.stringify({ repo, token }));
+  return { repo, token };
+}
+
+async function syncPush() {
+  const { repo, token } = saveSyncCfg();
+  const statusEl = document.getElementById('syncStatus');
+  if (!repo || !token) { statusEl.textContent = '请先填写仓库名和 Token'; return; }
+  statusEl.textContent = '正在上传到私有仓库...';
+  const apiUrl = `https://api.github.com/repos/${repo}/contents/${SYNC_FILE_PATH}`;
+  const headers = {
+    'Authorization': `Bearer ${token}`,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  try {
+    let sha = null;
+    const checkRes = await fetch(apiUrl, { headers });
+    if (checkRes.ok) {
+      const existing = await checkRes.json();
+      sha = existing.sha;
+    }
+
+    const body = {
+      message: `Sync data ${new Date().toISOString()}`,
+      content: utf8ToBase64(JSON.stringify(state))
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+    if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+    statusEl.textContent = '✅ 上传成功！(' + new Date().toLocaleTimeString() + ')';
+    showToast('已同步到私有仓库');
+  } catch (e) {
+    statusEl.textContent = '❌ 上传失败：请检查仓库名格式、Token 权限或网络 (' + e.message + ')';
+  }
+}
+
+async function syncPull() {
+  const { repo, token } = saveSyncCfg();
+  const statusEl = document.getElementById('syncStatus');
+  if (!repo || !token) { statusEl.textContent = '请先填写仓库名和 Token'; return; }
+  statusEl.textContent = '正在从私有仓库拉取...';
+  const apiUrl = `https://api.github.com/repos/${repo}/contents/${SYNC_FILE_PATH}`;
+
+  try {
+    const res = await fetch(apiUrl, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json'
+      }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const jsonStr = base64ToUtf8(data.content);
+    state = JSON.parse(jsonStr);
+    saveData(true);
+    renderAll();
+    statusEl.textContent = '✅ 拉取并同步成功！(' + new Date().toLocaleTimeString() + ')';
+    showToast('已拉取最新云端数据');
+  } catch (e) {
+    statusEl.textContent = '❌ 拉取失败：' + e.message;
+  }
+}
+
+/* Weekly & Monthly */
+function renderWeekly() {
+  const focusEl = document.getElementById('weekFocusList');
+  focusEl.innerHTML = '';
+  state.weekFocus.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'task-item' + (item.done ? ' done' : '');
+    row.innerHTML = `
+      <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleWeekFocus('${item.id}')" />
+      <span class="tag tag-${item.cat}">${CAT_LABELS[item.cat]}</span>
+      <span class="task-text">${escapeHtml(item.text)}</span>
+      <div class="task-actions">
+        <button class="icon-btn" onclick="openEditModal('weekFocus','${item.id}')">改</button>
+        <button class="icon-btn del" onclick="deleteWeekFocus('${item.id}')">删</button>
+      </div>
+    `;
+    focusEl.appendChild(row);
+  });
+
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = '';
+  WEEKDAY_NAMES.forEach((dayName, idx) => {
+    const items = state.weeklyRoutine[idx] || [];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="section-title"><span>${dayName}</span><span style="font-size:12px;color:var(--muted);font-weight:400;">${items.length}项</span></div>
+      <div class="task-list">${items.map(it => `
+        <div class="task-item">
+          <span class="tag tag-${it.cat}">${CAT_LABELS[it.cat]}</span>
+          <span class="task-text">${escapeHtml(it.text)}</span>
+          <button class="icon-btn" onclick="openEditModal('weekly','${it.id}',${idx})">改</button>
+          <button class="icon-btn del" onclick="deleteWeeklyItem(${idx},'${it.id}')">删</button>
+        </div>`).join('')}</div>
+      <div class="add-row">
+        <input type="text" id="wIn-${idx}" placeholder="新增安排..." />
+        <select id="wCat-${idx}"><option value="study">11408</option><option value="proj">毕设</option><option value="fit">健身</option><option value="fun">娱乐</option></select>
+        <button class="btn btn-sm btn-primary" onclick="addWeeklyItem(${idx})">+</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+function toggleWeekFocus(id) { const t = state.weekFocus.find(x => x.id === id); if (t) t.done = !t.done; saveData(true); renderWeekly(); }
+function addWeekFocus() {
+  const inp = document.getElementById('newWeekFocusText');
+  if (!inp.value.trim()) return;
+  state.weekFocus.push({ id: uid(), text: inp.value.trim(), cat: document.getElementById('newWeekFocusCat').value, done: false });
+  inp.value = ''; saveData(); renderWeekly();
+}
+function deleteWeekFocus(id) { state.weekFocus = state.weekFocus.filter(x => x.id !== id); saveData(); renderWeekly(); }
+function addWeeklyItem(idx) {
+  const inp = document.getElementById('wIn-' + idx);
+  if (!inp.value.trim()) return;
+  state.weeklyRoutine[idx].push({ id: uid(), text: inp.value.trim(), cat: document.getElementById('wCat-' + idx).value });
+  inp.value = ''; saveData(); renderWeekly();
+}
+function deleteWeeklyItem(idx, id) { state.weeklyRoutine[idx] = state.weeklyRoutine[idx].filter(x => x.id !== id); saveData(); renderWeekly(); }
+
+function renderMonthly() {
+  const grid = document.getElementById('monthGrid');
+  grid.innerHTML = '';
+  state.monthlyPlans.forEach((m, mIdx) => {
+    const done = m.tasks.filter(t => t.done).length;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="section-title"><span>2027年 ${m.month}月</span><span class="phase-pill">${m.phase} · ${done}/${m.tasks.length}</span></div>
+      <div class="task-list">${m.tasks.map(t => `
+        <div class="task-item ${t.done ? 'done' : ''}">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleMonthlyTask(${mIdx},'${t.id}')" />
+          <span class="tag tag-${t.cat}">${CAT_LABELS[t.cat]}</span>
+          <span class="task-text">${escapeHtml(t.text)}</span>
+          <button class="icon-btn" onclick="openEditModal('monthly','${t.id}',${mIdx})">改</button>
+          <button class="icon-btn del" onclick="deleteMonthlyTask(${mIdx},'${t.id}')">删</button>
+        </div>`).join('')}</div>
+      <div class="add-row">
+        <input type="text" id="mIn-${mIdx}" placeholder="新增月度目标..." />
+        <select id="mCat-${mIdx}"><option value="study">11408</option><option value="proj">毕设</option><option value="fit">健身</option><option value="fun">娱乐</option></select>
+        <button class="btn btn-sm btn-primary" onclick="addMonthlyTask(${mIdx})">+</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+function toggleMonthlyTask(mIdx, id) { const t = state.monthlyPlans[mIdx].tasks.find(x => x.id === id); if (t) t.done = !t.done; saveData(true); renderMonthly(); }
+function addMonthlyTask(mIdx) {
+  const inp = document.getElementById('mIn-' + mIdx);
+  if (!inp.value.trim()) return;
+  state.monthlyPlans[mIdx].tasks.push({ id: uid(), text: inp.value.trim(), cat: document.getElementById('mCat-' + mIdx).value, done: false });
+  inp.value = ''; saveData(); renderMonthly();
+}
+function deleteMonthlyTask(mIdx, id) { state.monthlyPlans[mIdx].tasks = state.monthlyPlans[mIdx].tasks.filter(x => x.id !== id); saveData(); renderMonthly(); }
+
+/* Edit Modal */
+function openEditModal(scope, id, extraIdx) {
+  let target = null;
+  if (scope === 'daily') target = ensureDailyLog(selectedDate).tasks.find(x => x.id === id);
+  else if (scope === 'weekFocus') target = state.weekFocus.find(x => x.id === id);
+  else if (scope === 'weekly') target = state.weeklyRoutine[extraIdx].find(x => x.id === id);
+  else if (scope === 'monthly') target = state.monthlyPlans[extraIdx].tasks.find(x => x.id === id);
+  if (!target) return;
+  modalContext = { scope, id, extraIdx };
+  document.getElementById('modalText').value = target.text;
+  document.getElementById('modalCat').value = target.cat;
+  document.getElementById('editModal').classList.add('open');
+}
+function confirmModalEdit() {
+  if (!modalContext) return;
+  const text = document.getElementById('modalText').value.trim();
+  const cat = document.getElementById('modalCat').value;
+  if (!text) return;
+  const { scope, id, extraIdx } = modalContext;
+  let target = null;
+  if (scope === 'daily') target = ensureDailyLog(selectedDate).tasks.find(x => x.id === id);
+  else if (scope === 'weekFocus') target = state.weekFocus.find(x => x.id === id);
+  else if (scope === 'weekly') target = state.weeklyRoutine[extraIdx].find(x => x.id === id);
+  else if (scope === 'monthly') target = state.monthlyPlans[extraIdx].tasks.find(x => x.id === id);
+  if (target) { target.text = text; target.cat = cat; saveData(); renderAll(); }
+  closeBackdrop('editModal');
+}
+
+/* Export / Import */
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `2027_plan_pro_${new Date().toISOString().slice(0,10)}.json`;
+  a.click(); URL.revokeObjectURL(url);
+}
+function importData(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { state = JSON.parse(ev.target.result); saveData(); renderAll(); showToast('导入成功'); }
+    catch { showToast('文件格式错误'); }
+  };
+  reader.readAsText(file); e.target.value = '';
+}
+
+function renderAll() {
+  updateStats();
+  renderCalendar();
+  renderDailyPanel();
+  renderProgress();
+  renderWeekly();
+  renderMonthly();
+}
+renderAll();
+</script>
+</body>
+</html>
